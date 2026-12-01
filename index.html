@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f6"><title>Happy Birthday Robo! 🎂</title>
+<style>
+:root{--pink:#ff78ad;--purple:#9b82ed;--ink:#573d69}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#f1edff 48%,#e8f8ff);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 2px,transparent 2px);background-size:34px 34px}
+.float{position:fixed;bottom:-100px;font-size:clamp(30px,5vw,64px);animation:rise 15s linear infinite;z-index:0;opacity:.8}.f1{left:7%;animation-delay:-4s}.f2{left:25%;animation-delay:-11s}.f3{right:12%;animation-delay:-7s}.f4{right:30%;animation-delay:-1s}
+@keyframes rise{to{transform:translateY(-125vh) rotate(18deg)}}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:22px}
+.panel{width:min(100%,1000px);min-height:min(690px,90vh);padding:clamp(24px,5vw,60px);border:2px solid #ffffffc9;border-radius:34px;background:#ffffffc9;box-shadow:0 24px 70px #8868b52b;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;backdrop-filter:blur(12px)}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:clamp(11px,1.5vw,14px);font-weight:800;color:#a17ed4}
+h1{font-size:clamp(42px,8vw,82px);line-height:1.02;margin:12px 0;color:#e65f9a;text-shadow:3px 4px 0 #ffe0ee}
+h2{font-size:clamp(28px,5vw,48px);margin:8px 0 18px;color:#8869c7}
+p{font-size:clamp(17px,2.4vw,23px);line-height:1.55;max-width:760px}
+button{border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:800;color:white;background:linear-gradient(100deg,#ff79ad,#9d82ed);box-shadow:0 9px 22px #b17ab64a;cursor:pointer;margin-top:20px}button:active{transform:scale(.97)}
+input{font:inherit;border:2px solid #e6d7f5;border-radius:16px;padding:15px 18px;background:#fff;color:var(--ink);outline:none;font-size:19px;text-align:center;width:min(100%,430px);margin-top:14px}input:focus{border-color:#aa8ce8;box-shadow:0 0 0 4px #aa8ce822}
+.answer{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}.pin{width:clamp(52px,8vw,76px);height:76px;font-size:32px;font-weight:900}
+.progress{display:flex;gap:9px;margin:16px 0 24px}.dot{width:12px;height:12px;border-radius:50%;background:#e4d8f2}.dot.active{background:#ff78ad;box-shadow:0 0 0 5px #ff78ad22}
+.note{min-height:28px;color:#cf4f85;font-weight:700;font-size:16px}.small{font-size:14px;opacity:.75}
+.hidden{display:none!important}.confetti{position:fixed;top:-20px;width:10px;height:15px;animation:fall 4s linear forwards;z-index:5}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(orientation:landscape) and (min-width:700px){.panel{min-height:88vh}.riddle{max-width:850px}}
+</style></head>
+<body>
+<div class="float f1">🎈</div><div class="float f2">💖</div><div class="float f3">🎈</div><div class="float f4">⭐</div>
+<main><section class="panel">
+<div id="welcome">
+<div class="kicker">A little birthday surprise is waiting...</div><h1>Happy Birthday<br>Robo! 🎂</h1>
+<p>Ready for a fun little mission? 🥳<br>Answer 4 tricky riddles, unlock the secret PIN, and discover your birthday surprise!</p>
+<p>✨ Let the birthday adventure begin! ✨</p><button onclick="startGame()">Start the Birthday Game 🎉</button>
+</div>
+<div id="quiz" class="hidden">
+<div class="kicker">Robo's birthday mission</div><div class="progress" id="progress"></div><h2 id="qtitle">Riddle 1</h2><p class="riddle" id="question"></p>
+<input id="answer" autocomplete="off" placeholder="Type your answer here..." onkeydown="if(event.key==='Enter')checkAnswer()">
+<div class="note" id="feedback"></div><button onclick="checkAnswer()">Submit Answer 💗</button>
+</div>
+<div id="pinpage" class="hidden">
+<div class="kicker">All riddles solved!</div><h2>Secret PIN Time 🔐</h2><p>Enter the 4-digit birthday secret to unlock your surprise!</p>
+<div class="answer"><input class="pin" maxlength="1" inputmode="numeric" aria-label="PIN digit 1"><input class="pin" maxlength="1" inputmode="numeric" aria-label="PIN digit 2"><input class="pin" maxlength="1" inputmode="numeric" aria-label="PIN digit 3"><input class="pin" maxlength="1" inputmode="numeric" aria-label="PIN digit 4"></div>
+<div class="note" id="pinfeedback"></div><button onclick="checkPin()">Unlock My Surprise 🎁</button>
+</div>
+<div id="final" class="hidden">
+<div class="kicker">Mission accomplished</div><h1>Congratulations, Robo! 🎉</h1><h2>Game Successfully Completed!</h2>
+<p>Robo, nee gift ekkada undante...</p><h1 style="font-size:clamp(36px,6vw,64px)">Nee table kinda! 😂🎁</h1>
+<p>(Below your cake 🎂)<br><strong>Happy Birthday, Robo! ❤️</strong></p>
+<div style="font-size:clamp(38px,7vw,72px)">🎂 🎈 🎊 💝 🎈</div>
+</div>
+</section></main>
+<script>
+const riddles=[
+{q:"Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini?",a:["photo frame","photoframe","picture frame"]},
+{q:"Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?",a:["gas stove","stove","gasstove"]},
+{q:"Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu evarini?",a:["tv","television"]},
+{q:"Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu evarini?",a:["school bag","schoolbag","bag"]}
+];let current=0;
+function startGame(){document.getElementById('welcome').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');showRiddle()}
+function showRiddle(){document.getElementById('qtitle').textContent='Riddle '+(current+1)+' of 4';document.getElementById('question').textContent=riddles[current].q;document.getElementById('answer').value='';document.getElementById('feedback').textContent='';document.getElementById('progress').innerHTML=riddles.map((_,i)=>'<span class="dot '+(i<=current?'active':'')+'"></span>').join('');document.getElementById('answer').focus()}
+function normalize(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'').trim()}
+function checkAnswer(){const val=normalize(document.getElementById('answer').value);if(!val){document.getElementById('feedback').textContent='Answer type cheyyi Robo! 😊';return}if(riddles[current].a.includes(val)){current++;if(current===4){document.getElementById('quiz').classList.add('hidden');document.getElementById('pinpage').classList.remove('hidden');document.querySelector('.pin').focus()}else showRiddle()}else document.getElementById('feedback').textContent='Oops! Inko sari alochinchu Robo 😄'}
+const pins=[...document.querySelectorAll('.pin')];pins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&pins[i+1])pins[i+1].focus()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&pins[i-1])pins[i-1].focus()})});
+function checkPin(){const pin=pins.map(x=>x.value).join('');if(pin==='5412'){document.getElementById('pinpage').classList.add('hidden');document.getElementById('final').classList.remove('hidden');confetti()}else document.getElementById('pinfeedback').textContent='PIN correct kaadu! Try again Robo 💕'}
+function confetti(){const colors=['#ff78ad','#9b82ed','#ffd36e','#78d6df','#ff9b78'];for(let i=0;i<100;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*2+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);setTimeout(()=>c.remove(),6500)}}
+</script></body></html>
