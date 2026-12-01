@@ -1,68 +1,108 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff0f6"><title>Happy Birthday Robo! 🎂</title>
+<meta name="theme-color" content="#ffe5f1"><title>Robo's Magical Birthday Party 🎈</title>
 <style>
-:root{--pink:#ff78ad;--purple:#9b82ed;--ink:#573d69}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#f1edff 48%,#e8f8ff);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 2px,transparent 2px);background-size:34px 34px}
-.float{position:fixed;bottom:-100px;font-size:clamp(30px,5vw,64px);animation:rise 15s linear infinite;z-index:0;opacity:.8}.f1{left:7%;animation-delay:-4s}.f2{left:25%;animation-delay:-11s}.f3{right:12%;animation-delay:-7s}.f4{right:30%;animation-delay:-1s}
-@keyframes rise{to{transform:translateY(-125vh) rotate(18deg)}}
-main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:20px}
-.panel{width:min(100%,1100px);padding:clamp(22px,4vw,48px);border:2px solid #ffffffc9;border-radius:34px;background:#ffffffd9;box-shadow:0 24px 70px #8868b52b;text-align:center;backdrop-filter:blur(12px)}
-.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:clamp(11px,1.5vw,14px);font-weight:800;color:#a17ed4}
-h1{font-size:clamp(42px,8vw,82px);line-height:1.02;margin:12px 0;color:#e65f9a;text-shadow:3px 4px 0 #ffe0ee}
-h2{font-size:clamp(27px,4vw,42px);margin:10px 0 18px;color:#8869c7}
-p{font-size:clamp(17px,2.2vw,22px);line-height:1.5;margin:12px auto;max-width:800px}
-button{border:0;border-radius:999px;padding:15px 32px;font-size:18px;font-weight:800;color:white;background:linear-gradient(100deg,#ff79ad,#9d82ed);box-shadow:0 9px 22px #b17ab64a;cursor:pointer;margin-top:18px}
-.riddles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px auto 26px;text-align:left;max-width:950px}
-.riddle{background:linear-gradient(120deg,#fff7fb,#f7f3ff);border:1px solid #f0dff3;border-radius:20px;padding:18px;min-height:115px;display:flex;gap:13px;align-items:flex-start;font-size:clamp(15px,1.8vw,19px);line-height:1.45}
-.num{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffdfed;color:#d34f8d;font-weight:900}
+:root{--pink:#ff69a6;--rose:#ff9bc4;--purple:#9b83ef;--ink:#65456e;--cream:#fffafc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 12%,#fff 0 5%,transparent 23%),radial-gradient(circle at 90% 15%,#fff8c9 0 4%,transparent 20%),linear-gradient(135deg,#ffe2ef,#eee5ff 52%,#dff8ff)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.8px,transparent 2px);background-size:27px 27px;opacity:.65}
+main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:20px}
+.party{position:relative;width:min(1100px,100%);padding:clamp(24px,4vw,52px);border:4px solid white;border-radius:42px;background:linear-gradient(145deg,#ffffffed,#fff8fce8);box-shadow:0 24px 65px #a66caa35, inset 0 0 0 2px #ffd7e9;text-align:center;overflow:hidden}
+.party:before,.party:after{content:"✦ ✧ · ✦ · ✧";position:absolute;color:#ffc0da;font-size:25px;letter-spacing:14px;opacity:.8}
+.party:before{top:14px;left:20px}.party:after{bottom:14px;right:20px}
+.tag{display:inline-block;background:#fff0f7;border:2px dashed #ffadd0;border-radius:99px;padding:8px 18px;color:#d65b98;font-weight:900;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(43px,8vw,88px);line-height:.98;margin:18px 0 12px;color:#f05f9c;text-shadow:3px 4px 0 #ffe0ee,6px 7px 0 #f5d8ff}
+h2{font-size:clamp(27px,4.5vw,46px);color:#9474d4;margin:12px 0}
+p{font-size:clamp(17px,2.3vw,23px);line-height:1.48;margin:12px auto;max-width:820px}
+button{font-family:inherit;cursor:pointer}
+.mainbtn{border:0;border-radius:99px;padding:16px 32px;margin-top:20px;color:white;font-size:clamp(17px,2vw,21px);font-weight:1000;background:linear-gradient(100deg,#ff68a6,#a184f4);box-shadow:0 9px 0 #d9b4e9,0 14px 25px #c58ab744;transition:.18s}
+.mainbtn:active{transform:translateY(5px);box-shadow:0 4px 0 #d9b4e9}
+.balloon-field{height:clamp(125px,22vw,205px);position:relative;max-width:700px;margin:10px auto 0}
+.balloon{position:absolute;border:0;background:transparent;padding:0;font-size:clamp(47px,8vw,82px);filter:drop-shadow(0 8px 5px #d28ab744);animation:bob 2.5s ease-in-out infinite;transform-origin:50% 80%;transition:transform .15s}
+.balloon:focus-visible{outline:3px dashed #a184f4;border-radius:50%}
+.balloon:nth-child(1){left:5%;top:18%;animation-delay:-.4s}.balloon:nth-child(2){left:24%;top:0;animation-delay:-1.2s}.balloon:nth-child(3){left:45%;top:20%;animation-delay:-.8s}.balloon:nth-child(4){right:22%;top:0;animation-delay:-1.7s}.balloon:nth-child(5){right:3%;top:20%;animation-delay:-.2s}
+@keyframes bob{50%{translate:0 -13px;rotate:4deg}}
+.balloon.popped{animation:pop .28s ease-out forwards;pointer-events:none}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.pop-hint{font-weight:900;color:#d85f9b;font-size:15px}
+.hidden{display:none!important}
+.riddles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px auto;max-width:960px;text-align:left}
+.riddle{display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:23px;background:linear-gradient(135deg,#fff2f8,#f4efff);border:2px solid white;box-shadow:0 7px 17px #bd8ac51c;font-size:clamp(15px,1.9vw,20px);line-height:1.45;min-height:104px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#ffadd0,#d7c4ff);color:#fff;font-weight:1000;font-size:20px}
+.pinlabel{font-weight:1000;color:#9b76d1;letter-spacing:.08em}
 .pinrow{display:flex;justify-content:center;gap:12px;margin:16px 0 6px}
-.pin{width:clamp(58px,9vw,78px);height:clamp(64px,9vw,78px);border:2px solid #e6d7f5;border-radius:17px;background:#fff;color:var(--ink);font-size:clamp(28px,4vw,36px);font-weight:900;text-align:center;outline:none}
-.pin:focus{border-color:#aa8ce8;box-shadow:0 0 0 4px #aa8ce822}
-.note{min-height:28px;color:#cf4f85;font-weight:700;font-size:16px;margin-top:8px}
-.hidden{display:none!important}.confetti{position:fixed;top:-20px;width:10px;height:15px;animation:fall 4s linear forwards;z-index:5}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
-@media(max-width:650px){main{padding:12px}.panel{border-radius:25px;padding:24px 16px}.riddles{grid-template-columns:1fr;gap:10px}.riddle{min-height:0;padding:14px}.pinrow{gap:9px}}
-@media(orientation:landscape) and (min-width:700px){.panel{padding:24px 42px}.riddles{gap:12px}.riddle{min-height:100px}}
-</style></head>
+.pin{width:clamp(58px,9vw,78px);height:clamp(64px,9vw,78px);border:3px solid #f4c6df;border-radius:20px;background:#fff;color:#805b91;font-size:clamp(28px,4vw,38px);font-weight:1000;text-align:center;outline:none;box-shadow:0 5px 0 #f8e0ee}
+.pin:focus{border-color:#a78af0;box-shadow:0 0 0 5px #b69af333}
+.note{min-height:26px;color:#d64f8f;font-weight:900;margin-top:8px}
+.gift{font-size:clamp(70px,13vw,130px);display:inline-block;animation:giftbounce 1.4s ease-in-out infinite;filter:drop-shadow(0 12px 8px #d6a0c855)}
+@keyframes giftbounce{50%{transform:translateY(-12px) rotate(4deg)}}
+.revealmsg{display:inline-block;background:#fff0f7;border:3px dashed #ffadd0;border-radius:28px;padding:15px 25px;margin:12px auto;color:#e65394;font-size:clamp(30px,6vw,64px);font-weight:1000;transform:rotate(-1deg)}
+.confetti{position:fixed;top:-25px;width:11px;height:16px;z-index:8;animation:fall 3.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.1}}
+.spark{position:fixed;pointer-events:none;z-index:9;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.1) rotate(180deg);opacity:0}}
+@media(max-width:650px){main{padding:10px}.party{border-radius:30px;padding:28px 15px}.riddles{grid-template-columns:1fr;gap:10px}.riddle{min-height:0;padding:14px}.party:before,.party:after{font-size:16px;letter-spacing:5px}.balloon-field{height:125px}.pinrow{gap:8px}}
+@media(orientation:landscape) and (min-width:700px){main{padding:12px}.party{padding:25px 42px}.riddles{gap:10px;margin:15px auto}.riddle{min-height:85px;padding:13px}.balloon-field{height:150px}}
+</style>
+</head>
 <body>
-<div class="float f1">🎈</div><div class="float f2">💖</div><div class="float f3">🎈</div><div class="float f4">⭐</div>
 <main>
-<section class="panel" id="welcome">
-<div class="kicker">A little birthday surprise is waiting...</div><h1>Happy Birthday<br>Robo! 🎂</h1>
-<p>Ready for a fun little birthday challenge? 🥳</p><p>Read all four riddles, then enter the secret 4-digit PIN to reveal your surprise!</p>
-<div style="font-size:clamp(36px,6vw,60px)">🎈 💗 🎁 ⭐ 🎂</div><button onclick="showMission()">Start the Birthday Surprise 🎉</button>
+<section class="party" id="welcome">
+<div class="tag">✨ A magical birthday surprise ✨</div>
+<h1>Happy Birthday<br>Robo! 🎂</h1>
+<p>Hey Robo! Nee kosam oka super cute birthday game ready ga undi! 💗</p>
+<div class="balloon-field" id="balloonField">
+<button class="balloon" aria-label="Pop pink balloon" onclick="popBalloon(this)">🎈</button>
+<button class="balloon" aria-label="Pop purple balloon" onclick="popBalloon(this)">🎈</button>
+<button class="balloon" aria-label="Pop blue balloon" onclick="popBalloon(this)">🎈</button>
+<button class="balloon" aria-label="Pop yellow balloon" onclick="popBalloon(this)">🎈</button>
+<button class="balloon" aria-label="Pop another balloon" onclick="popBalloon(this)">🎈</button>
+</div>
+<div class="pop-hint" id="pophint">Tap the balloons... POP POP! 💥🎈</div>
+<p>Ready aa? Four riddles solve chesi nee secret gift find cheyyi! 🎁</p>
+<button class="mainbtn" onclick="showMission()">Let's Celebrate! 🎉</button>
 </section>
-<section class="panel hidden" id="mission">
-<div class="kicker">Robo's birthday mission</div><h2>Four Little Riddles 🧩</h2>
-<p>Read the questions in order. All four are here together — now crack the secret PIN!</p>
+<section class="party hidden" id="mission">
+<div class="tag">🎀 Robo's birthday challenge 🎀</div>
+<h2>Four Cute Riddles 🧩</h2>
+<p>Ee four questions chaduvu. Answers order lo gurthupettuko, tarvatha secret PIN enter cheyyi! 💕</p>
 <div class="riddles">
 <div class="riddle"><span class="num">1</span><span>Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini?</span></div>
 <div class="riddle"><span class="num">2</span><span>Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?</span></div>
 <div class="riddle"><span class="num">3</span><span>Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu evarini?</span></div>
 <div class="riddle"><span class="num">4</span><span>Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu evarini?</span></div>
 </div>
-<div class="kicker">Enter the secret 4-digit PIN</div>
+<div class="pinlabel">🎀 SECRET 4-DIGIT PIN 🎀</div>
 <div class="pinrow" aria-label="Enter four digit PIN">
 <input class="pin" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="PIN digit 1">
 <input class="pin" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="PIN digit 2">
 <input class="pin" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="PIN digit 3">
 <input class="pin" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="PIN digit 4">
 </div>
-<div class="note" id="pinfeedback" aria-live="polite"></div><button onclick="checkPin()">Unlock My Surprise 🎁</button>
+<div class="note" id="pinfeedback" aria-live="polite"></div>
+<button class="mainbtn" onclick="checkPin()">Open My Gift! 🎁</button>
 </section>
-<section class="panel hidden" id="reveal">
-<div class="kicker">Mission accomplished</div><h1>Congratulations, Robo! 🎉</h1><h2>Game Successfully Completed!</h2>
-<p>Robo, nee gift ekkada undante...</p><h1 style="font-size:clamp(36px,6vw,64px)">Nee table kinda! 😂🎁</h1>
-<p>(Below your cake 🎂)<br><strong>Happy Birthday, Robo! ❤️</strong></p>
-<div style="font-size:clamp(38px,7vw,72px)">🎂 🎈 🎊 💝 🎈</div>
+<section class="party hidden" id="reveal">
+<div class="tag">🌈 You did it! 🌈</div>
+<div class="gift">🎁</div>
+<h1 style="font-size:clamp(40px,7vw,76px)">Congratulations,<br>Robo! 🎉</h1>
+<h2>Game Successfully Completed!</h2>
+<p>Robo, nee gift ekkada undante...</p>
+<div class="revealmsg">Nee table kinda! 😂🎁</div>
+<p>(Below your cake 🎂)</p>
+<h2>Happy Birthday, Robo! ❤️</h2>
+<div style="font-size:clamp(35px,6vw,65px)">🎈 💖 🎊 🧁 🎈</div>
 </section>
 </main>
 <script>
+function soundPop(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(520,c.currentTime);o.frequency.exponentialRampToValueAtTime(95,c.currentTime+.13);g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.14);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.15);o.onended=()=>c.close()}catch(e){}}
+function popBalloon(el){if(el.classList.contains('popped'))return;el.classList.add('popped');soundPop();const r=el.getBoundingClientRect();for(let i=0;i<9;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✨','💗','⭐','💥'][i%4];s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.setProperty('--x',(Math.random()*130-65)+'px');s.style.setProperty('--y',(Math.random()*-110-15)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}const left=document.querySelectorAll('.balloon:not(.popped)').length;document.getElementById('pophint').textContent=left?('Yay! '+(5-left)+' balloons popped! POP POP! 💥'):'All balloons popped! Birthday blast! 🎉'}
 function showMission(){document.getElementById('welcome').classList.add('hidden');document.getElementById('mission').classList.remove('hidden');document.querySelector('.pin').focus()}
 const pins=[...document.querySelectorAll('.pin')];
 pins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&pins[i+1])pins[i+1].focus();if(pins.every(p=>p.value))checkPin()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&pins[i-1])pins[i-1].focus();if(e.key==='Enter')checkPin()})});
-function checkPin(){const pin=pins.map(x=>x.value).join('');const note=document.getElementById('pinfeedback');if(pin.length!==4){note.textContent='Migilina PIN boxes kuda fill cheyyi Robo 😊';return}if(pin==='5412'){document.getElementById('mission').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');confetti()}else{note.textContent='PIN correct kaadu! Inko sari try cheyyi Robo 💕';pins.forEach(p=>p.value='');pins[0].focus()}}
-function confetti(){const colors=['#ff78ad','#9b82ed','#ffd36e','#78d6df','#ff9b78'];for(let i=0;i<110;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6500)}}
-</script></body></html>
+function checkPin(){const pin=pins.map(x=>x.value).join('');const note=document.getElementById('pinfeedback');if(pin.length!==4){note.textContent='Anni four boxes fill cheyyi Robo 😊';return}if(pin==='5412'){document.getElementById('mission').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');confetti()}else{note.textContent='Oops! PIN correct kaadu. Malli try cheyyi! 💗';pins.forEach(p=>p.value='');pins[0].focus()}}
+function confetti(){const colors=['#ff78ad','#9b82ed','#ffd36e','#78d6df','#ff9b78'];for(let i=0;i<150;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*1.7+'s';c.style.borderRadius=i%2?'50%':'3px';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
+</script>
+</body></html>
