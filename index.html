@@ -9,6 +9,11 @@
 body{margin:0;min-height:100vh;overflow-x:hidden;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 12%,#fff 0 5%,transparent 23%),radial-gradient(circle at 90% 15%,#fff8c9 0 4%,transparent 20%),linear-gradient(135deg,#ffe2ef,#eee5ff 52%,#dff8ff)}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.8px,transparent 2px);background-size:27px 27px;opacity:.65}
 main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:20px}
+.celebration-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.sky-balloon{position:absolute;bottom:-150px;font-size:clamp(30px,5vw,62px);filter:drop-shadow(0 6px 4px #bd8ab744);opacity:.88;animation:balloonFloat var(--dur) linear infinite;animation-delay:var(--delay)}
+@keyframes balloonFloat{0%{transform:translate3d(0,0,0) rotate(-7deg)}25%{transform:translate3d(32px,-30vh,0) rotate(8deg)}50%{transform:translate3d(-18px,-60vh,0) rotate(-5deg)}75%{transform:translate3d(28px,-90vh,0) rotate(8deg)}100%{transform:translate3d(-12px,-125vh,0) rotate(-6deg)}}
+.falling-paper{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;opacity:.8;animation:paperRain var(--dur) linear infinite;animation-delay:var(--delay)}
+@keyframes paperRain{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(35px,50vh,0) rotate(420deg)}100%{transform:translate3d(-25px,110vh,0) rotate(850deg)}}
 .party{position:relative;width:min(1100px,100%);padding:clamp(24px,4vw,52px);border:4px solid white;border-radius:42px;background:linear-gradient(145deg,#ffffffed,#fff8fce8);box-shadow:0 24px 65px #a66caa35, inset 0 0 0 2px #ffd7e9;text-align:center;overflow:hidden}
 .party:before,.party:after{content:"✦ ✧ · ✦ · ✧";position:absolute;color:#ffc0da;font-size:25px;letter-spacing:14px;opacity:.8}
 .party:before{top:14px;left:20px}.party:after{bottom:14px;right:20px}
@@ -43,24 +48,19 @@ button{font-family:inherit;cursor:pointer}
 @keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.1}}
 .spark{position:fixed;pointer-events:none;z-index:9;animation:spark .7s ease-out forwards}
 @keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.1) rotate(180deg);opacity:0}}
-@media(max-width:650px){main{padding:10px}.party{border-radius:30px;padding:28px 15px}.riddles{grid-template-columns:1fr;gap:10px}.riddle{min-height:0;padding:14px}.party:before,.party:after{font-size:16px;letter-spacing:5px}.balloon-field{height:125px}.pinrow{gap:8px}}
+@media(max-width:650px){main{padding:10px}.party{border-radius:30px;padding:28px 15px}.riddles{grid-template-columns:1fr;gap:10px}.riddle{min-height:0;padding:14px}.party:before,.party:after{font-size:16px;letter-spacing:5px}.balloon-showcase{height:95px}.pinrow{gap:8px}}
 @media(orientation:landscape) and (min-width:700px){main{padding:12px}.party{padding:25px 42px}.riddles{gap:10px;margin:15px auto}.riddle{min-height:85px;padding:13px}.balloon-field{height:150px}}
 </style>
 </head>
 <body>
+<div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
 <main>
 <section class="party" id="welcome">
 <div class="tag">✨ A magical birthday surprise ✨</div>
 <h1>Happy Birthday<br>Robo! 🎂</h1>
 <p>Hey Robo! Nee kosam oka super cute birthday game ready ga undi! 💗</p>
-<div class="balloon-field" id="balloonField">
-<button class="balloon" aria-label="Pop pink balloon" onclick="popBalloon(this)">🎈</button>
-<button class="balloon" aria-label="Pop purple balloon" onclick="popBalloon(this)">🎈</button>
-<button class="balloon" aria-label="Pop blue balloon" onclick="popBalloon(this)">🎈</button>
-<button class="balloon" aria-label="Pop yellow balloon" onclick="popBalloon(this)">🎈</button>
-<button class="balloon" aria-label="Pop another balloon" onclick="popBalloon(this)">🎈</button>
-</div>
-<div class="pop-hint" id="pophint">Tap the balloons... POP POP! 💥🎈</div>
+<div class="balloon-showcase" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span></div>
+<div class="pop-hint">Balloons are floating... let the celebration begin! 🎊</div>
 <p>Ready aa? Four riddles solve chesi nee secret gift find cheyyi! 🎁</p>
 <button class="mainbtn" onclick="showMission()">Let's Celebrate! 🎉</button>
 </section>
@@ -97,8 +97,28 @@ button{font-family:inherit;cursor:pointer}
 </section>
 </main>
 <script>
-function soundPop(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(520,c.currentTime);o.frequency.exponentialRampToValueAtTime(95,c.currentTime+.13);g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.14);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.15);o.onended=()=>c.close()}catch(e){}}
-function popBalloon(el){if(el.classList.contains('popped'))return;el.classList.add('popped');soundPop();const r=el.getBoundingClientRect();for(let i=0;i<9;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✨','💗','⭐','💥'][i%4];s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.setProperty('--x',(Math.random()*130-65)+'px');s.style.setProperty('--y',(Math.random()*-110-15)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}const left=document.querySelectorAll('.balloon:not(.popped)').length;document.getElementById('pophint').textContent=left?('Yay! '+(5-left)+' balloons popped! POP POP! 💥'):'All balloons popped! Birthday blast! 🎉'}
+
+// Continuous birthday atmosphere: floating balloons and falling party paper.
+(function startBirthdayAtmosphere(){
+ const layer=document.getElementById('celebrationLayer');
+ const balloonFaces=['🎈','🎈','🎈','🎈','🎈','🎈','🎈','🎈','🎈','🎈','🎈','🎈'];
+ balloonFaces.forEach((face,i)=>{
+  const b=document.createElement('span');b.className='sky-balloon';b.textContent=face;
+  b.style.left=(3+(i*8.4)%94)+'%';
+  b.style.setProperty('--dur',(17+(i%6)*3)+'s');
+  b.style.setProperty('--delay',(-((i*2.7)%22))+'s');
+  layer.appendChild(b);
+ });
+ const shades=['#ff75ad','#a78cf0','#ffd36e','#75d5e6','#ff9a79','#b7df8b','#f4a5d4'];
+ for(let i=0;i<58;i++){
+  const p=document.createElement('i');p.className='falling-paper';
+  p.style.left=(Math.random()*100)+'%';p.style.background=shades[i%shades.length];
+  p.style.setProperty('--dur',(6+Math.random()*9)+'s');
+  p.style.setProperty('--delay',(-Math.random()*14)+'s');
+  p.style.width=(5+Math.random()*7)+'px';p.style.height=(8+Math.random()*11)+'px';
+  layer.appendChild(p);
+ }
+})();
 function showMission(){document.getElementById('welcome').classList.add('hidden');document.getElementById('mission').classList.remove('hidden');document.querySelector('.pin').focus()}
 const pins=[...document.querySelectorAll('.pin')];
 pins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&pins[i+1])pins[i+1].focus();if(pins.every(p=>p.value))checkPin()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&pins[i-1])pins[i-1].focus();if(e.key==='Enter')checkPin()})});
