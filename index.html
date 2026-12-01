@@ -105,22 +105,45 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:650px){#welcome{padding:30px 17px 34px}#welcome:before{inset:8px;border-radius:23px}#welcome .welcome-stage{margin:13px auto 6px;padding:5px 4px 0}#welcome .balloon-showcase{height:125px;gap:0}#welcome .welcome-lead{line-height:1.4}#welcome .mainbtn{padding:15px 29px}}
 @media (orientation:landscape) and (max-height:600px){#welcome .balloon-showcase{height:clamp(65px,15vh,105px)}#welcome .welcome-stage{margin:4px auto 0}#welcome h1{font-size:clamp(38px,8vh,65px);margin:7px 0}#welcome .welcome-lead{font-size:clamp(14px,2.8vh,18px)}#welcome .welcome-sub{font-size:clamp(12px,2.4vh,15px)}#welcome .mainbtn{margin-top:7px}}
 
+
+/* Calm, clear welcome layout with a reliably readable name */
+#celebrationLayer .sky-balloon{opacity:.42;font-size:clamp(25px,4vw,46px)}
+#celebrationLayer .falling-paper{opacity:.38}
+#celebrationLayer .sky-balloon:nth-child(n+8){display:none}
+#celebrationLayer .falling-paper:nth-of-type(n+25){display:none}
+#welcome{width:min(790px,100%);padding:clamp(28px,5vw,54px) clamp(20px,5vw,58px);border:2px solid #fff;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 18px 55px rgba(133,91,145,.16),inset 0 0 0 1px #f8dce9}
+#welcome:before{content:none}
+#welcome:after{content:"";position:absolute;inset:auto 12% 0;height:5px;border-radius:50%;background:linear-gradient(90deg,transparent,#ffd3e5,#ded1ff,transparent);opacity:.8}
+#welcome .tag{display:inline-block;border:0;background:#fff1f7;color:#bb6591;border-radius:99px;padding:8px 16px;font-size:11px;letter-spacing:.12em;box-shadow:none}
+#welcome .welcome-title{margin:22px 0 0;color:#865fa0;font-size:clamp(30px,5.5vw,54px);font-weight:800;line-height:1.12;letter-spacing:0;text-shadow:none}
+#welcome .robo-name{display:block;margin:2px 0 8px;color:#ed5e9a;font-size:clamp(62px,11vw,112px);font-weight:1000;line-height:1.02;letter-spacing:.015em;white-space:normal;overflow-wrap:normal;text-shadow:0 3px 0 #ffe3ef}
+#welcome .robo-name span{display:inline-block;font-size:.56em;vertical-align:middle}
+#welcome .welcome-lead{max-width:610px;margin:15px auto 10px;color:#806c88;font-size:clamp(16px,2.2vw,21px);font-weight:600;line-height:1.5}
+#welcome .welcome-balloons{height:clamp(80px,13vw,120px);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);margin:6px auto 8px}
+#welcome .welcome-balloons span{display:inline-block;font-size:clamp(42px,7vw,68px);filter:drop-shadow(0 5px 4px #c98db733);animation:gentleBalloon 3.4s ease-in-out infinite}
+#welcome .welcome-balloons span:nth-child(2){font-size:clamp(53px,8vw,80px);animation-delay:-1.5s}
+#welcome .welcome-balloons span:nth-child(3){animation-delay:-.8s}
+@keyframes gentleBalloon{0%,100%{transform:translateY(4px)}50%{transform:translateY(-9px)}}
+#welcome .welcome-sub{max-width:620px;margin:6px auto 0;color:#947d9a;font-size:clamp(15px,2vw,19px);line-height:1.45}
+#welcome .mainbtn{margin-top:22px;padding:15px 36px;border-radius:16px;background:#ed70a7;box-shadow:0 5px 0 #d95a91,0 10px 22px #d58dbb33;font-size:clamp(16px,2vw,19px);letter-spacing:.01em}
+#welcome .mainbtn:after{content:none}
+#welcome .mainbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d95a91}
+@media(max-width:650px){#welcome{padding:32px 18px 38px;border-radius:24px}#welcome .welcome-title{font-size:clamp(29px,8vw,40px);margin-top:19px}#welcome .robo-name{font-size:clamp(58px,16vw,78px);white-space:nowrap}#welcome .welcome-balloons{height:92px;gap:12px}#welcome .welcome-lead{font-size:16px}#welcome .mainbtn{margin-top:17px;padding:14px 27px}}
+@media (orientation:landscape) and (max-height:600px){#welcome{width:min(850px,100vw);height:auto;min-height:100svh;padding:12px 30px;border-radius:0;justify-content:center}#welcome .welcome-title{font-size:clamp(24px,5vh,38px);margin:6px 0 0}#welcome .robo-name{font-size:clamp(44px,9vh,65px);margin:0}#welcome .welcome-balloons{height:clamp(42px,9vh,66px);margin:0}#welcome .welcome-balloons span{font-size:clamp(30px,6vh,43px)}#welcome .welcome-balloons span:nth-child(2){font-size:clamp(38px,7vh,54px)}#welcome .welcome-lead,#welcome .welcome-sub{font-size:clamp(12px,2.5vh,15px);margin:4px auto}#welcome .mainbtn{margin-top:7px;padding:9px 24px}}
+
 </style>
 </head>
 <body>
 <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
 <main>
 <section class="party" id="welcome">
-<div class="tag">✦ TODAY IS ALL ABOUT YOU ✦</div>
-<h1>Happy Birthday<br><span class="robo-name">Robo!</span> 🎂</h1>
-<p class="welcome-lead">Hey Robo! Ee roju nee day… smiles, surprises &amp; full-on celebrations! 💖</p>
-<div class="welcome-stage" aria-hidden="true">
-<span class="welcome-sticker sticker-left">⭐</span><span class="welcome-sticker sticker-right">💝</span>
-<div class="balloon-showcase"><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span></div>
-</div>
-<div class="pop-hint">🎊 A little magic is waiting just for you! 🎊</div>
-<p class="welcome-sub">Ready aa? Four fun riddles solve chesi nee secret gift unlock cheyyi! 🎁</p>
-<button class="mainbtn" onclick="showMission()">Let's Celebrate! 🎉</button>
+<div class="tag">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+<h1 class="welcome-title">Happy Birthday</h1>
+<div class="robo-name">ROBO! <span aria-hidden="true">🎂</span></div>
+<p class="welcome-lead">Hey Robo! Ee roju nee kosame. Let the smiles, fun and surprises begin! 💗</p>
+<div class="welcome-balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div>
+<p class="welcome-sub">Four fun riddles solve chesi nee secret gift unlock cheyyi! 🎁</p>
+<button class="mainbtn" onclick="showMission()">Start the Surprise</button>
 </section>
 <section class="party hidden" id="mission">
 <div class="tag">🎀 Robo's birthday challenge 🎀</div>
