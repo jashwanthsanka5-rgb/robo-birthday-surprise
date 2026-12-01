@@ -34,7 +34,8 @@ button{font-family:inherit;cursor:pointer}
 .pop-hint{font-weight:900;color:#d85f9b;font-size:15px}
 .hidden{display:none!important}
 .riddles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px auto;max-width:960px;text-align:left}
-.riddle{display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:23px;background:linear-gradient(135deg,#fff2f8,#f4efff);border:2px solid white;box-shadow:0 7px 17px #bd8ac51c;font-size:clamp(15px,1.9vw,20px);line-height:1.45;min-height:104px}
+.riddle{display:flex;align-items:center;gap:14px;padding:18px;border-radius:23px;background:linear-gradient(135deg,#fff2f8,#f4efff);border:2px solid white;box-shadow:0 7px 17px #bd8ac51c;font-size:clamp(15px,1.9vw,20px);line-height:1.45;min-height:104px}
+.riddle .question-text{flex:1;min-width:0}.speak-btn{flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:linear-gradient(135deg,#ffadd0,#d7c4ff);color:#fff;font-size:19px;display:grid;place-items:center;box-shadow:0 3px 8px #bd8ac533}.speak-btn:focus-visible{outline:3px solid #9474d4;outline-offset:3px}.speak-btn:active{transform:scale(.94)}
 .num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#ffadd0,#d7c4ff);color:#fff;font-weight:1000;font-size:20px}
 .pinlabel{font-weight:1000;color:#9b76d1;letter-spacing:.08em}
 .pinrow{display:flex;justify-content:center;gap:12px;margin:16px 0 6px}
@@ -97,10 +98,10 @@ button{font-family:inherit;cursor:pointer}
 <h2>Four Cute Riddles 🧩</h2>
 <p>Ee four questions chaduvu. Answers order lo gurthupettuko, tarvatha secret PIN enter cheyyi! 💕</p>
 <div class="riddles">
-<div class="riddle"><span class="num">1</span><span>Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini?</span></div>
-<div class="riddle"><span class="num">2</span><span>Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?</span></div>
-<div class="riddle"><span class="num">3</span><span>Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu evarini?</span></div>
-<div class="riddle"><span class="num">4</span><span>Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu evarini?</span></div>
+<div class="riddle"><span class="num">1</span><span class="question-text">Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini?</span><button class="speak-btn" type="button" aria-label="Read riddle one aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
+<div class="riddle"><span class="num">2</span><span class="question-text">Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?</span><button class="speak-btn" type="button" aria-label="Read riddle two aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
+<div class="riddle"><span class="num">3</span><span class="question-text">Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu evarini?</span><button class="speak-btn" type="button" aria-label="Read riddle three aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
+<div class="riddle"><span class="num">4</span><span class="question-text">Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu evarini?</span><button class="speak-btn" type="button" aria-label="Read riddle four aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
 </div>
 <div class="pinlabel">🎀 SECRET 4-DIGIT PIN 🎀</div>
 <div class="pinrow" aria-label="Enter four digit PIN">
@@ -147,6 +148,14 @@ button{font-family:inherit;cursor:pointer}
   layer.appendChild(p);
  }
 })();
+function speakQuestion(button){
+ if(!('speechSynthesis' in window)){document.getElementById('pinfeedback').textContent='Sorry, read-aloud is not supported in this browser.';return}
+ const text=button.parentElement.querySelector('.question-text').textContent.trim();
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-IN';utterance.rate=0.88;utterance.pitch=1.03;
+ window.speechSynthesis.speak(utterance);
+}
 function showMission(){document.getElementById('welcome').classList.add('hidden');document.getElementById('mission').classList.remove('hidden');document.querySelector('.pin').focus()}
 const pins=[...document.querySelectorAll('.pin')];
 pins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&pins[i+1])pins[i+1].focus();if(pins.every(p=>p.value))checkPin()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&pins[i-1])pins[i-1].focus();if(e.key==='Enter')checkPin()})});
