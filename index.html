@@ -79,18 +79,47 @@ button{font-family:inherit;cursor:pointer}
  #reveal>div:last-child{font-size:clamp(25px,5vh,42px)!important}
 }
 
+
+/* A more playful, premium welcome screen */
+#welcome{isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#fff 0%,#fffafd 43%,#fff1f8 100%);border:5px solid #fff;box-shadow:0 28px 80px #a66caa42,inset 0 0 0 2px #ffd7e9}
+#welcome:before{content:"";position:absolute;inset:12px;border:1.5px dashed #f4bfd8;border-radius:31px;pointer-events:none;z-index:-1}
+#welcome .tag{background:linear-gradient(90deg,#fff0f7,#f3edff);box-shadow:0 5px 18px #eab8d633;letter-spacing:.16em}
+#welcome h1{margin:18px 0 10px;font-size:clamp(48px,9vw,100px);letter-spacing:-.055em;line-height:.9;color:#ee609d;text-shadow:0 4px 0 #ffe0ed,0 9px 22px #ed9dc455}
+#welcome h1 .robo-name{display:inline-block;background:linear-gradient(100deg,#f15d9c 12%,#a17be9 52%,#5dbed1 90%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #f9e0f1)}
+#welcome .welcome-lead{font-size:clamp(18px,2.5vw,25px);font-weight:800;color:#86628e;max-width:740px}
+#welcome .welcome-sub{font-size:clamp(15px,2vw,20px);color:#a0789b;margin-top:5px}
+#welcome .welcome-stage{position:relative;max-width:760px;margin:18px auto 9px;padding:8px 15px 0}
+#welcome .welcome-stage:before{content:"";position:absolute;inset:8px 8% 0;border-radius:50%;background:radial-gradient(ellipse,#ffe3f0 0%,#f7eaff 52%,transparent 72%);z-index:-1}
+#welcome .balloon-showcase{height:clamp(135px,22vw,205px);display:flex;align-items:center;justify-content:center;gap:clamp(0px,2vw,20px);position:relative}
+#welcome .balloon-showcase span{display:inline-block;font-size:clamp(48px,8vw,88px);filter:drop-shadow(0 9px 5px #c98db744);animation:welcomeBob 2.7s ease-in-out infinite}
+#welcome .balloon-showcase span:nth-child(1),#welcome .balloon-showcase span:nth-child(5){transform:translateY(24px) rotate(-9deg);animation-delay:-.6s}
+#welcome .balloon-showcase span:nth-child(2),#welcome .balloon-showcase span:nth-child(4){transform:translateY(-15px) rotate(7deg);animation-delay:-1.4s}
+#welcome .balloon-showcase span:nth-child(3){font-size:clamp(64px,10vw,108px);animation-delay:-.9s}
+@keyframes welcomeBob{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -17px;rotate:5deg}}
+#welcome .welcome-sticker{position:absolute;z-index:1;font-size:clamp(23px,4vw,38px);filter:drop-shadow(0 4px 5px #d9a1c755);animation:stickerWiggle 3s ease-in-out infinite}
+#welcome .sticker-left{left:3%;top:8%}.welcome-sticker.sticker-right{right:4%;top:4%;animation-delay:-1.2s}
+@keyframes stickerWiggle{50%{transform:translateY(-9px) rotate(12deg)}}
+#welcome .pop-hint{display:inline-block;padding:7px 16px;border-radius:99px;background:#fff0f7;color:#c86a9d;font-size:13px;letter-spacing:.02em}
+#welcome .mainbtn{padding:17px 38px;margin-top:17px;box-shadow:0 7px 0 #d9b4e9,0 14px 30px #d58dbb55}
+#welcome .mainbtn:after{content:"  ✨";font-size:19px}
+@media(max-width:650px){#welcome{padding:30px 17px 34px}#welcome:before{inset:8px;border-radius:23px}#welcome .welcome-stage{margin:13px auto 6px;padding:5px 4px 0}#welcome .balloon-showcase{height:125px;gap:0}#welcome .welcome-lead{line-height:1.4}#welcome .mainbtn{padding:15px 29px}}
+@media (orientation:landscape) and (max-height:600px){#welcome .balloon-showcase{height:clamp(65px,15vh,105px)}#welcome .welcome-stage{margin:4px auto 0}#welcome h1{font-size:clamp(38px,8vh,65px);margin:7px 0}#welcome .welcome-lead{font-size:clamp(14px,2.8vh,18px)}#welcome .welcome-sub{font-size:clamp(12px,2.4vh,15px)}#welcome .mainbtn{margin-top:7px}}
+
 </style>
 </head>
 <body>
 <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
 <main>
 <section class="party" id="welcome">
-<div class="tag">✨ A magical birthday surprise ✨</div>
-<h1>Happy Birthday<br>Robo! 🎂</h1>
-<p>Hey Robo! Nee kosam oka super cute birthday game ready ga undi! 💗</p>
-<div class="balloon-showcase" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span></div>
-<div class="pop-hint">Balloons are floating... let the celebration begin! 🎊</div>
-<p>Ready aa? Four riddles solve chesi nee secret gift find cheyyi! 🎁</p>
+<div class="tag">✦ TODAY IS ALL ABOUT YOU ✦</div>
+<h1>Happy Birthday<br><span class="robo-name">Robo!</span> 🎂</h1>
+<p class="welcome-lead">Hey Robo! Ee roju nee day… smiles, surprises &amp; full-on celebrations! 💖</p>
+<div class="welcome-stage" aria-hidden="true">
+<span class="welcome-sticker sticker-left">⭐</span><span class="welcome-sticker sticker-right">💝</span>
+<div class="balloon-showcase"><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span></div>
+</div>
+<div class="pop-hint">🎊 A little magic is waiting just for you! 🎊</div>
+<p class="welcome-sub">Ready aa? Four fun riddles solve chesi nee secret gift unlock cheyyi! 🎁</p>
 <button class="mainbtn" onclick="showMission()">Let's Celebrate! 🎉</button>
 </section>
 <section class="party hidden" id="mission">
@@ -99,9 +128,9 @@ button{font-family:inherit;cursor:pointer}
 <p class="game-instructions">Prathi question ki answer kanukko! Aa answer ye place-o identify cheyyi. Aa place ki velli, akkada dachina secret number code ni vethukko. Anni 4 codes collect chesi, same order lo ikkada enter cheyyi. Appude nee birthday gift unlock avuthundi! 🎁</p>
 <div class="riddles">
 <div class="riddle"><span class="num">1</span><span class="question-text">Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini?</span><p class="place-hint">Aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle one aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
-<div class="riddle"><span class="num">2</span><span class="question-text">Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?</span><p class="place-hint">Answer kanukoni, aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle two aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
-<div class="riddle"><span class="num">3</span><span class="question-text">Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu enti?</span><p class="place-hint">Answer kanukoni, aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle three aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
-<div class="riddle"><span class="num">4</span><span class="question-text">Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu enti?</span><p class="place-hint">Answer kanukoni, aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle four aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
+<div class="riddle"><span class="num">2</span><span class="question-text">Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?</span><p class="place-hint">Aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle two aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
+<div class="riddle"><span class="num">3</span><span class="question-text">Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu enti?</span><p class="place-hint">Aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle three aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
+<div class="riddle"><span class="num">4</span><span class="question-text">Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu enti?</span><p class="place-hint">Aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle four aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
 </div>
 <div class="pinlabel">🔐 Enter the 4 hidden clue numbers in the same order</div>
 <div class="pinrow" aria-label="Enter four digit PIN">
