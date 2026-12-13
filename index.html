@@ -222,6 +222,22 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:650px){.cat-guide{gap:7px;padding:7px 10px;margin:8px auto}.cat-guide svg{width:78px}.cat-talk{font-size:13px}}
 @media(orientation:landscape) and (max-height:600px){.cat-guide{width:min(340px,90%);padding:4px 9px;margin:3px auto;gap:6px}.cat-guide svg{width:58px}.cat-talk{font-size:11px}.cat-talk small{font-size:9px}}
 
+
+/* Full-stage Talking Tom-inspired original cat + mirror mode */
+.cat-guide{width:min(900px,100%);min-height:0;flex-direction:column;gap:8px;margin:18px auto;padding:16px 18px 20px;border:2px solid #f2c5dc;border-radius:30px;background:radial-gradient(ellipse at 50% 38%,#fff 0%,#fff5fa 65%,#f3efff 100%);box-shadow:0 16px 42px #a77caa28;cursor:default}
+.cat-guide svg{width:clamp(230px,37vw,390px);height:auto;max-height:48vh;flex:0 1 auto;filter:drop-shadow(0 13px 10px #927d9d35)}
+.cat-talk{width:min(680px,100%);text-align:center;font-size:clamp(16px,2.2vw,22px);line-height:1.45;padding:10px 18px;border:2px solid #f4d6e5;border-radius:20px;background:white;box-shadow:0 5px 14px #bd8ac512}
+.cat-talk small{font-size:13px}
+.cat-guide.talking svg{filter:drop-shadow(0 0 18px #ed8dbb88)}
+.cat-guide.talking .cat-mouth{animation:catMouth .14s ease-in-out infinite alternate}
+.cat-guide.talking .cat-head{animation:catNod .38s ease-in-out infinite}
+.mirror-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:8px auto 14px}
+.mirror-btn{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(100deg,#ed65a0,#9b82ed);color:white;font:900 16px inherit;box-shadow:0 5px 0 #d8b5e9;cursor:pointer}
+.mirror-btn.stop{background:#8c8294;box-shadow:0 5px 0 #6f6578}
+.mirror-status{font-weight:900;color:#a45b8b;font-size:14px;min-height:22px;text-align:center}
+@media(max-width:650px){.cat-guide{width:100%;padding:10px 8px 13px;margin:10px auto;border-radius:22px}.cat-guide svg{width:min(78vw,300px);max-height:40vh}.cat-talk{font-size:15px;padding:9px 10px}.mirror-btn{padding:11px 16px;font-size:14px}}
+@media(orientation:landscape) and (max-height:600px){.cat-guide{width:min(760px,100%);flex-direction:row;min-height:0;padding:4px 12px;margin:4px auto;gap:12px}.cat-guide svg{width:clamp(145px,25vh,205px);max-height:44vh}.cat-talk{font-size:clamp(12px,2.4vh,16px);text-align:left}.mirror-controls{margin:3px auto}.mirror-btn{padding:8px 14px;font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -248,6 +264,7 @@ button{font-family:inherit;cursor:pointer}
 <path d="M64 103 L39 98 M64 110 L39 113 M118 103 L143 98 M118 110 L143 113" stroke="#f5edf4" stroke-width="2" stroke-linecap="round"/>
 </g><path d="M62 174 Q91 185 120 174" fill="none" stroke="#777382" stroke-width="3" stroke-linecap="round"/>
 </svg><div class="cat-talk"><span>Hi Robo! Happy birthday! Nenu nee fun birthday guide ni. Clues kosam ready aa?</span><small>🐾 Tap me — I can talk!</small></div></div>
+<div class="mirror-controls"><button class="mirror-btn" type="button" onclick="startMirror()">🎤 Talk to me — I’ll repeat you!</button><button class="mirror-btn stop" type="button" onclick="stopMirror()">Stop</button></div><div class="mirror-status" aria-live="polite">Tap the microphone button and allow microphone access.</div>
 <div class="welcome-note">🎊 Your birthday adventure is ready! 🎊</div>
 <p class="welcome-sub">Four fun riddles solve chesi nee secret gift unlock cheyyi! 🎁</p>
 <button class="mainbtn" onclick="showMission()">Let's Celebrate! 🎉</button>
@@ -269,6 +286,7 @@ button{font-family:inherit;cursor:pointer}
 <path d="M64 103 L39 98 M64 110 L39 113 M118 103 L143 98 M118 110 L143 113" stroke="#f5edf4" stroke-width="2" stroke-linecap="round"/>
 </g><path d="M62 174 Q91 185 120 174" fill="none" stroke="#777382" stroke-width="3" stroke-linecap="round"/>
 </svg><div class="cat-talk"><span>Robo, nenu clue chepthanu. Jagrathaga vinu!</span><small>🐾 Tap me — I can talk!</small></div></div>
+<div class="mirror-controls"><button class="mirror-btn" type="button" onclick="startMirror()">🎤 Talk to me — I’ll repeat you!</button><button class="mirror-btn stop" type="button" onclick="stopMirror()">Stop</button></div><div class="mirror-status" aria-live="polite">Tap the microphone button and allow microphone access.</div>
 <div class="voice-controls" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 4px"><button class="speak-btn" style="width:auto;height:auto;padding:10px 18px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="speakAllClues()">🔊 Listen to all clues</button><button class="speak-btn" style="width:auto;height:auto;padding:10px 16px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="stopSpeaking()">⏹ Stop voice</button></div>
 <p id="voiceStatus" class="note" aria-live="polite">Tap “Let’s Celebrate” and Robo’s guide will speak the first clue.</p>
 <div class="riddles">
@@ -374,5 +392,47 @@ const pins=[...document.querySelectorAll('.pin')];
 pins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&pins[i+1])pins[i+1].focus();if(pins.every(p=>p.value))checkPin()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&pins[i-1])pins[i-1].focus();if(e.key==='Enter')checkPin()})});
 function checkPin(){const pin=pins.map(x=>x.value).join('');const note=document.getElementById('pinfeedback');if(pin.length!==4){note.textContent='Anni four boxes fill cheyyi Robo 😊';return}if(pin==='5412'){stopSpeaking();document.getElementById('mission').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');confetti();speakLine("Congratulations Robo! You solved all four clues and unlocked your birthday surprise! Nee table kinda choodu. Your gift is waiting below your cake. Happy birthday Robo!");}else{note.textContent='Oops! PIN correct kaadu. Malli try cheyyi! 💗';pins.forEach(p=>p.value='');pins[0].focus()}}
 function confetti(){const colors=['#ff78ad','#9b82ed','#ffd36e','#78d6df','#ff9b78'];for(let i=0;i<150;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*1.7+'s';c.style.borderRadius=i%2?'50%':'3px';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
+
+/* Mirror mode: listen to the visitor and repeat their words aloud. */
+let mirrorRecognition=null, mirrorActive=false, mirrorRestartTimer=null;
+function mirrorStatus(message){document.querySelectorAll('.mirror-status').forEach(el=>el.textContent=message);}
+function startMirror(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){mirrorStatus('Mic listening is not supported here. Please open this page in Google Chrome.');return;}
+ stopSpeaking();
+ if(mirrorRecognition){try{mirrorRecognition.abort()}catch(e){}}
+ mirrorRecognition=new SR();
+ mirrorRecognition.lang='en-IN';mirrorRecognition.continuous=true;mirrorRecognition.interimResults=false;mirrorRecognition.maxAlternatives=1;
+ mirrorRecognition.onstart=()=>{mirrorActive=true;mirrorStatus('🎤 I am listening! Say something, Robo!');};
+ mirrorRecognition.onresult=(event)=>{
+  const result=event.results[event.results.length-1];
+  if(!result.isFinal)return;
+  const words=(result[0]&&result[0].transcript||'').trim();
+  if(!words)return;
+  mirrorStatus('😹 You said: “'+words+'” — now listen!');
+  mirrorRecognition.stop();
+  speakLine(words,()=>{
+   if(mirrorActive){mirrorStatus('Your turn again! Say something…');mirrorRestartTimer=setTimeout(()=>{try{mirrorRecognition.start()}catch(e){}},450);}
+  });
+ };
+ mirrorRecognition.onerror=(event)=>{
+  if(event.error==='not-allowed'||event.error==='service-not-allowed'){mirrorActive=false;mirrorStatus('Microphone permission was blocked. Allow it in Chrome site settings, then tap the mic again.');}
+  else if(event.error==='no-speech'){mirrorStatus('I did not hear anything. Speak a little louder!');}
+  else if(event.error!=='aborted'){mirrorStatus('Mic paused. Tap the microphone button to try again.');}
+ };
+ mirrorRecognition.onend=()=>{
+  if(mirrorActive&&!window.speechSynthesis.speaking){
+   clearTimeout(mirrorRestartTimer);
+   mirrorRestartTimer=setTimeout(()=>{try{mirrorRecognition.start()}catch(e){}},500);
+  }
+ };
+ try{mirrorRecognition.start();}catch(e){mirrorStatus('Mic is starting. Tap once more if needed.');}
+}
+function stopMirror(){
+ mirrorActive=false;clearTimeout(mirrorRestartTimer);
+ if(mirrorRecognition){try{mirrorRecognition.onend=null;mirrorRecognition.stop()}catch(e){}}
+ mirrorRecognition=null;stopSpeaking();mirrorStatus('Mirror mode stopped. Tap the mic whenever you want to play again.');
+}
+
 </script>
 </body></html>
