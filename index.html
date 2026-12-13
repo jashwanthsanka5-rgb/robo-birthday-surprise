@@ -492,9 +492,10 @@ function stopMirror(){
   [-.46,.46].forEach((x,i)=>{const brow=ball(head,x,.49,.73,.25,.055,.045,browMat);brow.rotation.z=i===0?-.12:.12;});
   // nose, mouth cavity and articulated lower jaw
   ball(head,0,-.25,.96,.14,.105,.085,pink);
-  const mouth=ball(head,0,-.52,.91,.285,.055,.065,inner);
-  const jaw=new T.Group();jaw.position.set(0,-.51,.90);head.add(jaw);
-  ball(jaw,0,-.105,.045,.34,.15,.13,lightFur);
+  // Keep a visible dark mouth opening above a compact lower chin so it reads clearly while speaking.
+  const mouth=ball(head,0,-.535,.935,.235,.095,.035,inner);
+  const jaw=new T.Group();jaw.position.set(0,-.545,.91);head.add(jaw);
+  ball(jaw,0,-.105,.018,.29,.095,.075,lightFur);
   // Tiny smile corners and a little chin highlight.
   [-1,1].forEach(side=>ball(head,side*.22,-.48,.91,.045,.035,.025,dark));
   // whiskers
