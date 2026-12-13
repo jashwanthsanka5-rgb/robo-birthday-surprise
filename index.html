@@ -202,6 +202,26 @@ button{font-family:inherit;cursor:pointer}
  #welcome .welcome-corner{font-size:26px;top:30%}
 }
 
+
+/* Animated talking cat guide */
+.cat-guide{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:min(440px,100%);margin:12px auto 14px;padding:9px 14px;border:1px solid #f4cde0;border-radius:24px;background:linear-gradient(135deg,#fff7fb,#f5f0ff);box-shadow:0 8px 22px #b987b522;cursor:pointer}
+.cat-guide svg{width:clamp(82px,13vw,116px);height:auto;flex:0 0 auto;overflow:visible}
+.cat-talk{min-width:0;text-align:left;color:#765b83;font-weight:800;font-size:clamp(13px,1.8vw,16px);line-height:1.35}
+.cat-talk small{display:block;margin-top:5px;color:#bc6798;font-size:11px;font-weight:900}
+.cat-head{transform-origin:50% 85%;animation:catNod 3.5s ease-in-out infinite}
+.cat-tail{transform-origin:12% 85%;animation:catTail 1.7s ease-in-out infinite}
+.cat-eye{transform-origin:center;animation:catBlink 4.2s infinite}
+.cat-mouth{transform-origin:50% 10%;fill:#633e55}
+.cat-guide.talking .cat-mouth{animation:catMouth .19s ease-in-out infinite alternate}
+.cat-guide.talking .cat-head{animation:catNod .55s ease-in-out infinite}
+.cat-guide.talking .cat-talk{color:#d64f91}
+@keyframes catNod{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes catTail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(17deg)}}
+@keyframes catBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+@keyframes catMouth{from{transform:scaleY(.35)}to{transform:scaleY(1.6)}}
+@media(max-width:650px){.cat-guide{gap:7px;padding:7px 10px;margin:8px auto}.cat-guide svg{width:78px}.cat-talk{font-size:13px}}
+@media(orientation:landscape) and (max-height:600px){.cat-guide{width:min(340px,90%);padding:4px 9px;margin:3px auto;gap:6px}.cat-guide svg{width:58px}.cat-talk{font-size:11px}.cat-talk small{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -216,6 +236,18 @@ button{font-family:inherit;cursor:pointer}
 <div class="welcome-divider" aria-hidden="true"><span>💗</span><i></i><span>✨</span><i></i><span>💗</span></div>
 <p class="welcome-lead">Hey Robo! Ee roju nee kosame. Smiles, fun and lots of surprises await you! 💖</p>
 <div class="welcome-balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span></div>
+<div class="cat-guide" role="button" tabindex="0" aria-label="Tap the animated cat to hear it speak" onclick="catWelcome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();catWelcome()}">
+<svg viewBox="0 0 180 190" role="img" aria-label="Cute animated grey cartoon cat">
+<path class="cat-tail" d="M125 145 Q166 152 158 112 Q154 93 169 91" fill="none" stroke="#85818f" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="91" cy="151" rx="48" ry="30" fill="#a8a4b1"/><ellipse cx="91" cy="158" rx="26" ry="17" fill="#d9d5df"/>
+<g class="cat-head"><path d="M42 73 L37 17 Q36 7 48 16 L76 39 Q91 32 107 39 L135 15 Q146 7 145 21 L141 76 Q153 111 126 130 Q91 154 56 130 Q28 111 42 73Z" fill="#9995a3" stroke="#777382" stroke-width="4"/>
+<path d="M48 30 L68 47 L48 64Z" fill="#f5a7c4"/><path d="M134 30 L113 48 L134 64Z" fill="#f5a7c4"/>
+<ellipse class="cat-eye" cx="70" cy="82" rx="7" ry="11" fill="#4c4557"/><ellipse class="cat-eye" cx="113" cy="82" rx="7" ry="11" fill="#4c4557"/><circle cx="72" cy="78" r="2.5" fill="#fff"/><circle cx="115" cy="78" r="2.5" fill="#fff"/>
+<ellipse cx="91" cy="103" rx="20" ry="14" fill="#eee7ee"/><path d="M85 99 Q91 92 97 99 Q91 107 85 99Z" fill="#e879a8"/>
+<path class="cat-mouth" d="M91 107 Q84 116 78 109 Q82 126 91 118 Q100 126 104 109 Q98 116 91 107Z"/>
+<path d="M64 103 L39 98 M64 110 L39 113 M118 103 L143 98 M118 110 L143 113" stroke="#f5edf4" stroke-width="2" stroke-linecap="round"/>
+</g><path d="M62 174 Q91 185 120 174" fill="none" stroke="#777382" stroke-width="3" stroke-linecap="round"/>
+</svg><div class="cat-talk"><span>Hi Robo! Happy birthday! Nenu nee fun birthday guide ni. Clues kosam ready aa?</span><small>🐾 Tap me — I can talk!</small></div></div>
 <div class="welcome-note">🎊 Your birthday adventure is ready! 🎊</div>
 <p class="welcome-sub">Four fun riddles solve chesi nee secret gift unlock cheyyi! 🎁</p>
 <button class="mainbtn" onclick="showMission()">Let's Celebrate! 🎉</button>
@@ -225,6 +257,18 @@ button{font-family:inherit;cursor:pointer}
 <div class="tag">🎀 Robo's birthday challenge 🎀</div>
 <h2>Four Cute Riddles 🧩</h2>
 <p class="game-instructions">Prathi question ki answer kanukko! Aa answer ye place-o identify cheyyi. Aa place ki velli, akkada dachina secret number code ni vethukko. Anni 4 codes collect chesi, same order lo ikkada enter cheyyi. Appude nee birthday gift unlock avuthundi! 🎁</p>
+<div class="cat-guide" role="button" tabindex="0" aria-label="Tap the animated cat to hear it speak" onclick="catWelcome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();catWelcome()}">
+<svg viewBox="0 0 180 190" role="img" aria-label="Cute animated grey cartoon cat">
+<path class="cat-tail" d="M125 145 Q166 152 158 112 Q154 93 169 91" fill="none" stroke="#85818f" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="91" cy="151" rx="48" ry="30" fill="#a8a4b1"/><ellipse cx="91" cy="158" rx="26" ry="17" fill="#d9d5df"/>
+<g class="cat-head"><path d="M42 73 L37 17 Q36 7 48 16 L76 39 Q91 32 107 39 L135 15 Q146 7 145 21 L141 76 Q153 111 126 130 Q91 154 56 130 Q28 111 42 73Z" fill="#9995a3" stroke="#777382" stroke-width="4"/>
+<path d="M48 30 L68 47 L48 64Z" fill="#f5a7c4"/><path d="M134 30 L113 48 L134 64Z" fill="#f5a7c4"/>
+<ellipse class="cat-eye" cx="70" cy="82" rx="7" ry="11" fill="#4c4557"/><ellipse class="cat-eye" cx="113" cy="82" rx="7" ry="11" fill="#4c4557"/><circle cx="72" cy="78" r="2.5" fill="#fff"/><circle cx="115" cy="78" r="2.5" fill="#fff"/>
+<ellipse cx="91" cy="103" rx="20" ry="14" fill="#eee7ee"/><path d="M85 99 Q91 92 97 99 Q91 107 85 99Z" fill="#e879a8"/>
+<path class="cat-mouth" d="M91 107 Q84 116 78 109 Q82 126 91 118 Q100 126 104 109 Q98 116 91 107Z"/>
+<path d="M64 103 L39 98 M64 110 L39 113 M118 103 L143 98 M118 110 L143 113" stroke="#f5edf4" stroke-width="2" stroke-linecap="round"/>
+</g><path d="M62 174 Q91 185 120 174" fill="none" stroke="#777382" stroke-width="3" stroke-linecap="round"/>
+</svg><div class="cat-talk"><span>Robo, nenu clue chepthanu. Jagrathaga vinu!</span><small>🐾 Tap me — I can talk!</small></div></div>
 <div class="voice-controls" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 4px"><button class="speak-btn" style="width:auto;height:auto;padding:10px 18px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="speakAllClues()">🔊 Listen to all clues</button><button class="speak-btn" style="width:auto;height:auto;padding:10px 16px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="stopSpeaking()">⏹ Stop voice</button></div>
 <p id="voiceStatus" class="note" aria-live="polite">Tap “Let’s Celebrate” and Robo’s guide will speak the first clue.</p>
 <div class="riddles">
@@ -286,16 +330,21 @@ const clueLines=[
 ];
 function stopSpeaking(){
  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+ setCatTalking(false);
  const status=document.getElementById('voiceStatus');if(status)status.textContent='Voice stopped. Tap “Listen to all clues” whenever you are ready.';
 }
+function setCatTalking(active){document.querySelectorAll('.cat-guide').forEach(cat=>cat.classList.toggle('talking',active));}
+function catWelcome(){speakLine("Hi Robo! Happy birthday! Nenu nee birthday guide ni. Ready aithe lets celebrate button press cheyyi. Nenu neeku clues chepthanu!",()=>{});}
 function speakLine(text,onDone){
- if(!('speechSynthesis' in window)){const status=document.getElementById('voiceStatus');if(status)status.textContent='Read-aloud is not supported in this browser. Try Chrome.';return}
+ setCatTalking(true);
+ if(!('speechSynthesis' in window)){setCatTalking(false);const status=document.getElementById('voiceStatus');if(status)status.textContent='Read-aloud is not supported in this browser. Try Chrome.';return}
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.lang='en-IN';utterance.rate=0.86;utterance.pitch=1.08;
  const voices=window.speechSynthesis.getVoices();
  const indianVoice=voices.find(v=>/^en-IN$/i.test(v.lang))||voices.find(v=>/^en-/.test(v.lang));
  if(indianVoice)utterance.voice=indianVoice;
- utterance.onend=()=>{if(onDone)onDone()};
+ utterance.onend=()=>{setCatTalking(false);if(onDone)onDone()};
+ utterance.onerror=()=>setCatTalking(false);
  window.speechSynthesis.speak(utterance);
 }
 function speakAllClues(){
