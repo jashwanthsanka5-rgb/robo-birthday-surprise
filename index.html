@@ -225,6 +225,8 @@ button{font-family:inherit;cursor:pointer}
 <div class="tag">🎀 Robo's birthday challenge 🎀</div>
 <h2>Four Cute Riddles 🧩</h2>
 <p class="game-instructions">Prathi question ki answer kanukko! Aa answer ye place-o identify cheyyi. Aa place ki velli, akkada dachina secret number code ni vethukko. Anni 4 codes collect chesi, same order lo ikkada enter cheyyi. Appude nee birthday gift unlock avuthundi! 🎁</p>
+<div class="voice-controls" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 4px"><button class="speak-btn" style="width:auto;height:auto;padding:10px 18px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="speakAllClues()">🔊 Listen to all clues</button><button class="speak-btn" style="width:auto;height:auto;padding:10px 16px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="stopSpeaking()">⏹ Stop voice</button></div>
+<p id="voiceStatus" class="note" aria-live="polite">Tap “Let’s Celebrate” and Robo’s guide will speak the first clue.</p>
 <div class="riddles">
 <div class="riddle"><span class="num">1</span><span class="question-text">Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini?</span><p class="place-hint">Aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle one aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
 <div class="riddle"><span class="num">2</span><span class="question-text">Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti?</span><p class="place-hint">Aa place ki velli nee secret code thechuko! 🔐</p><button class="speak-btn" type="button" aria-label="Read riddle two aloud" title="Read aloud" onclick="speakQuestion(this)">🔊</button></div>
@@ -276,18 +278,52 @@ button{font-family:inherit;cursor:pointer}
   layer.appendChild(p);
  }
 })();
-function speakQuestion(button){
- if(!('speechSynthesis' in window)){document.getElementById('pinfeedback').textContent='Sorry, read-aloud is not supported in this browser.';return}
- const text=button.parentElement.querySelector('.question-text').textContent.trim();
- window.speechSynthesis.cancel();
+const clueLines=[
+ "Clue one. Nenu maatladalenu, kaani mana paatha rojula kathalanni chepthanu. Nenu evarini? Aa photo daggara vethuku Robo!",
+ "Clue two. Naa daggara mantalu untayi, kaani nenu illu kaalchanu; aakali maatram teerusthanu. Nenu enti? Kitchen lo stove daggara vethuku!",
+ "Clue three. Nenu intlo undi prapanchanni chupisthanu, kaani bayataki vellanu. Nenu enti? TV daggara choodu!",
+ "Clue four. Naa bhujala meeda pustakalu prayanisthayi, kaani nenu school ki nadavanu. Nenu enti? Nee school bag daggara vethuku!"
+];
+function stopSpeaking(){
+ if('speechSynthesis' in window) window.speechSynthesis.cancel();
+ const status=document.getElementById('voiceStatus');if(status)status.textContent='Voice stopped. Tap “Listen to all clues” whenever you are ready.';
+}
+function speakLine(text,onDone){
+ if(!('speechSynthesis' in window)){const status=document.getElementById('voiceStatus');if(status)status.textContent='Read-aloud is not supported in this browser. Try Chrome.';return}
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='en-IN';utterance.rate=0.88;utterance.pitch=1.03;
+ utterance.lang='en-IN';utterance.rate=0.86;utterance.pitch=1.08;
+ const voices=window.speechSynthesis.getVoices();
+ const indianVoice=voices.find(v=>/^en-IN$/i.test(v.lang))||voices.find(v=>/^en-/.test(v.lang));
+ if(indianVoice)utterance.voice=indianVoice;
+ utterance.onend=()=>{if(onDone)onDone()};
  window.speechSynthesis.speak(utterance);
 }
-function showMission(){document.getElementById('welcome').classList.add('hidden');document.getElementById('mission').classList.remove('hidden');document.querySelector('.pin').focus()}
+function speakAllClues(){
+ if(!('speechSynthesis' in window)){const status=document.getElementById('voiceStatus');if(status)status.textContent='Read-aloud is not supported in this browser. Try Chrome.';return}
+ window.speechSynthesis.cancel();
+ const status=document.getElementById('voiceStatus');
+ const lines=["Hi Robo! Happy birthday! Nee kosam oka fun treasure hunt ready ga undi. Nenu cheppe clues jagrathaga vinu. Prathi clue ninnu oka place ki guide chesthundi. Akkada unna secret number gurthupettuko. Ready? Let's go!",...clueLines,"Super Robo! Ippudu nuvvu collect chesina four numbers ni same order lo enter cheyyi. All the best!"];
+ let i=0;
+ function next(){if(i>=lines.length){if(status)status.textContent='All clues completed! Enter your four secret numbers.';return}
+  if(status)status.textContent=i===0?'Robo’s birthday guide is speaking…':i<=4?'Speaking clue '+i+' of 4…':'You heard all the clues!';
+  speakLine(lines[i++],()=>setTimeout(next,450));
+ }
+ next();
+}
+function speakQuestion(button){
+ const card=button.closest('.riddle');
+ const index=[...document.querySelectorAll('.riddle')].indexOf(card);
+ if(index>=0)speakLine(clueLines[index]);
+}
+function showMission(){
+ document.getElementById('welcome').classList.add('hidden');
+ document.getElementById('mission').classList.remove('hidden');
+ document.querySelector('.pin').focus();
+ speakAllClues();
+}
 const pins=[...document.querySelectorAll('.pin')];
 pins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&pins[i+1])pins[i+1].focus();if(pins.every(p=>p.value))checkPin()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&pins[i-1])pins[i-1].focus();if(e.key==='Enter')checkPin()})});
-function checkPin(){const pin=pins.map(x=>x.value).join('');const note=document.getElementById('pinfeedback');if(pin.length!==4){note.textContent='Anni four boxes fill cheyyi Robo 😊';return}if(pin==='5412'){document.getElementById('mission').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');confetti()}else{note.textContent='Oops! PIN correct kaadu. Malli try cheyyi! 💗';pins.forEach(p=>p.value='');pins[0].focus()}}
+function checkPin(){const pin=pins.map(x=>x.value).join('');const note=document.getElementById('pinfeedback');if(pin.length!==4){note.textContent='Anni four boxes fill cheyyi Robo 😊';return}if(pin==='5412'){stopSpeaking();document.getElementById('mission').classList.add('hidden');document.getElementById('reveal').classList.remove('hidden');confetti();speakLine("Congratulations Robo! You solved all four clues and unlocked your birthday surprise! Nee table kinda choodu. Your gift is waiting below your cake. Happy birthday Robo!");}else{note.textContent='Oops! PIN correct kaadu. Malli try cheyyi! 💗';pins.forEach(p=>p.value='');pins[0].focus()}}
 function confetti(){const colors=['#ff78ad','#9b82ed','#ffd36e','#78d6df','#ff9b78'];for(let i=0;i<150;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*1.7+'s';c.style.borderRadius=i%2?'50%':'3px';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
 </script>
 </body></html>
