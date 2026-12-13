@@ -248,6 +248,15 @@ button{font-family:inherit;cursor:pointer}
 .cat-guide.talking .cat-talk{color:#d64f91}
 @media(max-width:650px){.cat3d-stage{width:94vw;height:48vh;min-height:280px}.cat-guide{padding:7px}.cat-talk{font-size:16px}}
 @media(orientation:landscape) and (max-height:600px){.cat-guide{flex-direction:row;width:min(900px,100%);padding:4px;margin:4px auto}.cat3d-stage{width:50%;height:62vh;min-height:210px}.cat-talk{width:48%;font-size:clamp(12px,2.4vh,16px)}}
+
+/* Final polish for the original Talking-Tom-inspired ginger cat. */
+.cat-guide{width:min(980px,100%);padding:12px 12px 16px;background:radial-gradient(ellipse at 50% 30%,#fff 0%,#fff7ee 58%,#f2efff 100%);border:2px solid #f3d1bb;box-shadow:0 18px 45px #986e5830}
+.cat3d-stage{width:min(94vw,720px);height:min(62vh,620px);min-height:340px}
+.cat3d-canvas{filter:drop-shadow(0 14px 14px #76513b30)}
+.cat-talk{color:#684b40;border-color:#f1d7c5;background:linear-gradient(180deg,#fff,#fffaf5);box-shadow:0 7px 18px #986e5818}
+.cat-guide.talking .cat-talk{color:#bd572c}
+@media(max-width:650px){.cat3d-stage{width:96vw;height:50vh;min-height:300px}.cat-guide{padding:7px 5px 10px}.cat-talk{font-size:15px}}
+@media(orientation:landscape) and (max-height:600px){.cat-guide{flex-direction:row;width:min(960px,100%);padding:5px 10px}.cat3d-stage{width:54%;height:68vh;min-height:230px}.cat-talk{width:44%;font-size:clamp(12px,2.5vh,17px)}}
 </style>
 </head>
 <body>
@@ -434,59 +443,80 @@ function stopMirror(){
  const T=window.THREE;
  document.querySelectorAll('.cat3d-canvas').forEach((canvas)=>{
   const scene=new T.Scene();scene.background=null;
-  const camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.2,7.6);
+  const camera=new T.PerspectiveCamera(32,1,.1,100);camera.position.set(0,.58,8.25);
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
   renderer.outputEncoding=T.sRGBEncoding;
   scene.add(new T.HemisphereLight(0xffffff,0x75617c,2.0));
   const key=new T.DirectionalLight(0xfff1e8,2.4);key.position.set(-3,6,6);scene.add(key);
   const rim=new T.DirectionalLight(0xb9c8ff,1.7);rim.position.set(4,3,-4);scene.add(rim);
-  const mat=(color,rough=.72)=>new T.MeshStandardMaterial({color,roughness:rough});
-  const fur=mat(0x9693a3), lightFur=mat(0xd7d1dc), pink=mat(0xe98eaf), dark=mat(0x302737,.35), iris=mat(0x9a6b37,.3), white=mat(0xffffff,.2), inner=mat(0x432632);
+  const mat=(color,rough=.72,extra={})=>new T.MeshStandardMaterial({color,roughness:rough,...extra});
+  // Warm ginger tabby palette with a soft cream muzzle and belly.
+  const fur=mat(0xd97832,.82), lightFur=mat(0xffe2bd,.9), pink=mat(0xf18da4,.42), dark=mat(0x25202a,.24), iris=mat(0x63b94f,.24), white=mat(0xffffff,.12), inner=mat(0x55202d,.5), stripe=mat(0x9b4825,.88), eyeRim=mat(0x713d2c,.5);
   const root=new T.Group();scene.add(root);
   function ball(parent,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,32,24),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
   // seated body, belly and paws
-  ball(root,0,-1.18,0,.88,1.12,.62,fur);
-  ball(root,0,-1.25,.48,.56,.77,.18,lightFur);
-  ball(root,-.48,-1.85,.12,.42,.23,.48,fur);ball(root,.48,-1.85,.12,.42,.23,.48,fur);
-  // neck and oversized head
-  ball(root,0,-.28,.05,.54,.62,.5,fur);
-  const head=new T.Group();head.position.set(0,.73,.1);root.add(head);
-  ball(head,0,0,0,1.12,1.03,.78,fur);
+  ball(root,0,-1.22,0,.86,1.08,.62,fur);
+  ball(root,0,-1.28,.49,.57,.78,.18,lightFur);
+  ball(root,-.48,-1.86,.18,.43,.24,.48,fur);ball(root,.48,-1.86,.18,.43,.24,.48,fur);
+  // Neck and a larger, rounded expressive head.
+  ball(root,0,-.32,.06,.56,.62,.5,fur);
+  const head=new T.Group();head.position.set(0,.78,.12);root.add(head);
+  ball(head,0,0,0,1.2,1.08,.82,fur);
   // ears
-  function ear(x,rot){const g=new T.Group();g.position.set(x,.76,0);g.rotation.z=rot;head.add(g);
-   const e=new T.Mesh(new T.ConeGeometry(.42,.95,4),fur);e.position.y=.35;e.rotation.z=Math.PI; e.scale.z=.45;g.add(e);
-   const i=new T.Mesh(new T.ConeGeometry(.23,.59,4),pink);i.position.set(0,.38,.18);i.rotation.z=Math.PI;i.scale.z=.22;g.add(i);}
-  ear(-.72,-.28);ear(.72,.28);
+  function ear(x,rot){const g=new T.Group();g.position.set(x,.72,0);g.rotation.z=rot;head.add(g);
+   const e=new T.Mesh(new T.ConeGeometry(.37,.82,24),fur);e.position.y=.34;e.scale.set(1,.98,.52);g.add(e);
+   const i=new T.Mesh(new T.ConeGeometry(.225,.59,24),pink);i.position.set(0,.39,.19);i.scale.set(1,.98,.28);g.add(i);
+   const innerShade=new T.Mesh(new T.SphereGeometry(1,20,16),mat(0xffb0b8,.65));innerShade.position.set(0,.24,.22);innerShade.scale.set(.13,.2,.035);g.add(innerShade);
+  }
+  ear(-.76,-.16);ear(.76,.16);
   // cheeks and muzzle
-  ball(head,-.45,-.32,.64,.48,.32,.22,lightFur);ball(head,.45,-.32,.64,.48,.32,.22,lightFur);
-  ball(head,0,-.43,.78,.42,.28,.2,lightFur);
-  // eyes with iris highlights
-  [-.43,.43].forEach(x=>{ball(head,x,.16,.69,.19,.25,.12,white);ball(head,x,.14,.795,.105,.17,.06,iris);ball(head,x,.13,.85,.05,.12,.035,dark);ball(head,x-.035,.22,.89,.035,.045,.02,white);});
+  ball(head,-.48,-.34,.67,.49,.34,.24,lightFur);ball(head,.48,-.34,.67,.49,.34,.24,lightFur);
+  ball(head,0,-.43,.79,.43,.3,.22,lightFur);
+  // Tabby forehead stripes and cheek markings.
+  [-.28,0,.28].forEach((x,i)=>{const mark=ball(head,x,.78,.49,.075,.25,.035,stripe);mark.rotation.z=(i-1)*-.18;});
+  [-1,1].forEach(side=>{for(let j=0;j<2;j++){const mark=ball(head,side*(.78+j*.06),-.18-j*.13,.77,.16,.045,.025,stripe);mark.rotation.z=side*.25;}});
+  // Expressive green eyes with dark rims, pupils and glossy catchlights.
+  const eyeParts=[];
+  [-.46,.46].forEach(x=>{ball(head,x,.16,.70,.235,.285,.115,eyeRim);const eye=ball(head,x,.16,.785,.195,.245,.09,white);const irisBall=ball(head,x,.14,.862,.116,.17,.055,iris);ball(head,x,.13,.908,.052,.125,.03,dark);ball(head,x-.045,.235,.938,.04,.052,.018,white);ball(head,x+.045,.075,.936,.018,.024,.012,white);eyeParts.push({eye,irisBall});});
+  // Soft raised eyebrows make expressions readable from a distance.
+  const browMat=mat(0x8f4328,.8);
+  [-.46,.46].forEach((x,i)=>{const brow=ball(head,x,.49,.73,.25,.055,.045,browMat);brow.rotation.z=i===0?-.12:.12;});
   // nose, mouth cavity and articulated lower jaw
-  ball(head,0,-.25,.91,.12,.085,.08,pink);
-  const mouth=ball(head,0,-.51,.84,.27,.025,.045,inner);
-  const jaw=new T.Group();jaw.position.set(0,-.51,.82);head.add(jaw);
-  ball(jaw,0,-.11,.04,.33,.14,.12,lightFur);
+  ball(head,0,-.25,.96,.14,.105,.085,pink);
+  const mouth=ball(head,0,-.52,.88,.255,.035,.05,inner);
+  const jaw=new T.Group();jaw.position.set(0,-.51,.87);head.add(jaw);
+  ball(jaw,0,-.105,.045,.34,.15,.13,lightFur);
+  // Tiny smile corners and a little chin highlight.
+  [-1,1].forEach(side=>ball(head,side*.22,-.48,.91,.045,.035,.025,dark));
   // whiskers
   const whiskerMat=new T.LineBasicMaterial({color:0xf8edf4});
   [-1,1].forEach(side=>[-.36,-.22,-.08].forEach((y)=>{const pts=[new T.Vector3(side*.25,y,.82),new T.Vector3(side*.83,y+(y+.2)*.2,.79)];const geo=new T.BufferGeometry().setFromPoints(pts);head.add(new T.Line(geo,whiskerMat));}));
   // tail, arms and paws
-  const tailCurve=new T.CatmullRomCurve3([new T.Vector3(.65,-1.55,-.15),new T.Vector3(1.2,-1.25,-.15),new T.Vector3(1.42,-.7,-.12),new T.Vector3(1.2,-.42,-.1)]);
-  const tail=new T.Mesh(new T.TubeGeometry(tailCurve,32,.105,12,false),fur);root.add(tail);
-  ball(root,-.72,-1.12,.34,.25,.65,.25,fur).rotation.z=-.35;
-  ball(root,.72,-1.12,.34,.25,.65,.25,fur).rotation.z=.35;
+  const tailPivot=new T.Group();tailPivot.position.set(.62,-1.48,-.12);root.add(tailPivot);
+  const tailCurve=new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(.48,.25,0),new T.Vector3(.78,.78,0),new T.Vector3(.48,1.12,0)]);
+  const tail=new T.Mesh(new T.TubeGeometry(tailCurve,40,.115,16,false),fur);tailPivot.add(tail);
+  const tailTip=ball(tailPivot,.48,1.12,0,.14,.17,.14,lightFur);
+  const leftArm=ball(root,-.72,-1.12,.34,.25,.65,.25,fur);leftArm.rotation.z=-.35;
+  const rightArm=ball(root,.72,-1.12,.34,.25,.65,.25,fur);rightArm.rotation.z=.35;
   // subtle fur-like cheek tufts
   for(let s of [-1,1])for(let j=0;j<3;j++){const tuft=new T.Mesh(new T.ConeGeometry(.075,.28,8),lightFur);tuft.position.set(s*(.88+j*.06),-.37-j*.09,.62);tuft.rotation.z=s*-.9;head.add(tuft);}
-  window.__robo3dCats=window.__robo3dCats||[];const actor={renderer,scene,camera,root,head,jaw,tail,time:Math.random()*5};window.__robo3dCats.push(actor);
+  window.__robo3dCats=window.__robo3dCats||[];const actor={renderer,scene,camera,root,head,jaw,tailPivot,eyeParts,leftArm,rightArm,time:Math.random()*5,blinkAt:2+Math.random()*2,blink:0};window.__robo3dCats.push(actor);
   function resize(){const w=canvas.clientWidth||400,h=canvas.clientHeight||400;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(canvas);resize();
  });
  let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||.016);last=now;
   (window.__robo3dCats||[]).forEach(a=>{a.time+=dt;const talking=document.querySelector('.cat-guide.talking');const active=!!talking;
-   a.head.rotation.y=Math.sin(a.time*.8)*.09;a.head.rotation.z=Math.sin(a.time*1.4)*.025;
-   a.root.position.y=Math.sin(a.time*1.8)*.035;a.tail.rotation.x=Math.sin(a.time*2)*.12;
-   const amp=active?(0.12+Math.abs(Math.sin(a.time*18))*.55):0.015;
+   a.head.rotation.y=Math.sin(a.time*.72)*.12;a.head.rotation.x=Math.sin(a.time*1.15)*.025;a.head.rotation.z=Math.sin(a.time*1.35)*.035;
+   a.root.position.y=Math.sin(a.time*1.65)*.055;a.root.rotation.y=Math.sin(a.time*.48)*.035;
+   a.tailPivot.rotation.z=Math.sin(a.time*1.75)*.34;
+   a.leftArm.rotation.z=-.35+Math.sin(a.time*1.2)*.045;
+   a.rightArm.rotation.z=.35+Math.sin(a.time*1.2+1)*.045;
+   // Natural blink: close briefly, then reopen smoothly.
+   if(a.time>a.blinkAt){a.blink=.0;a.blinkAt=a.time+2.4+Math.random()*2.8;}
+   const blinkWindow=Math.max(0,1-Math.abs(a.time-(a.blinkAt-.12))/.12);
+   a.eyeParts.forEach(p=>{p.eye.scale.y=.245*(1-.92*blinkWindow);p.irisBall.scale.y=.17*(1-.92*blinkWindow);});
+   const amp=active?(0.08+Math.abs(Math.sin(a.time*13.5))*.42):0.008;
    a.jaw.rotation.x=amp;
    a.renderer.render(a.scene,a.camera);
   });
