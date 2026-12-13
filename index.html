@@ -238,6 +238,16 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:650px){.cat-guide{width:100%;padding:10px 8px 13px;margin:10px auto;border-radius:22px}.cat-guide svg{width:min(78vw,300px);max-height:40vh}.cat-talk{font-size:15px;padding:9px 10px}.mirror-btn{padding:11px 16px;font-size:14px}}
 @media(orientation:landscape) and (max-height:600px){.cat-guide{width:min(760px,100%);flex-direction:row;min-height:0;padding:4px 12px;margin:4px auto;gap:12px}.cat-guide svg{width:clamp(145px,25vh,205px);max-height:44vh}.cat-talk{font-size:clamp(12px,2.4vh,16px);text-align:left}.mirror-controls{margin:3px auto}.mirror-btn{padding:8px 14px;font-size:13px}}
 
+
+/* Full-screen 3D movie-style cat stage */
+.cat-guide{width:min(1000px,100%);flex-direction:column;gap:8px;padding:14px;margin:18px auto;border-radius:30px}
+.cat3d-stage{position:relative;width:min(92vw,650px);height:min(58vh,560px);min-height:300px;margin:0 auto;display:grid;place-items:center;isolation:isolate}
+.cat3d-canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.cat3d-shadow{position:absolute;z-index:-1;bottom:3%;left:23%;width:54%;height:10%;border-radius:50%;background:radial-gradient(ellipse,#8e799b55,transparent 70%);filter:blur(8px)}
+.cat-talk{width:min(760px,100%);text-align:center;font-size:clamp(17px,2.3vw,23px);padding:12px 18px;border-radius:20px;background:#fff;border:1px solid #f2cfe0}
+.cat-guide.talking .cat-talk{color:#d64f91}
+@media(max-width:650px){.cat3d-stage{width:94vw;height:48vh;min-height:280px}.cat-guide{padding:7px}.cat-talk{font-size:16px}}
+@media(orientation:landscape) and (max-height:600px){.cat-guide{flex-direction:row;width:min(900px,100%);padding:4px;margin:4px auto}.cat3d-stage{width:50%;height:62vh;min-height:210px}.cat-talk{width:48%;font-size:clamp(12px,2.4vh,16px)}}
 </style>
 </head>
 <body>
@@ -253,17 +263,7 @@ button{font-family:inherit;cursor:pointer}
 <p class="welcome-lead">Hey Robo! Ee roju nee kosame. Smiles, fun and lots of surprises await you! 💖</p>
 <div class="welcome-balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span></div>
 <div class="cat-guide" role="button" tabindex="0" aria-label="Tap the animated cat to hear it speak" onclick="catWelcome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();catWelcome()}">
-<svg viewBox="0 0 180 190" role="img" aria-label="Cute animated grey cartoon cat">
-<path class="cat-tail" d="M125 145 Q166 152 158 112 Q154 93 169 91" fill="none" stroke="#85818f" stroke-width="13" stroke-linecap="round"/>
-<ellipse cx="91" cy="151" rx="48" ry="30" fill="#a8a4b1"/><ellipse cx="91" cy="158" rx="26" ry="17" fill="#d9d5df"/>
-<g class="cat-head"><path d="M42 73 L37 17 Q36 7 48 16 L76 39 Q91 32 107 39 L135 15 Q146 7 145 21 L141 76 Q153 111 126 130 Q91 154 56 130 Q28 111 42 73Z" fill="#9995a3" stroke="#777382" stroke-width="4"/>
-<path d="M48 30 L68 47 L48 64Z" fill="#f5a7c4"/><path d="M134 30 L113 48 L134 64Z" fill="#f5a7c4"/>
-<ellipse class="cat-eye" cx="70" cy="82" rx="7" ry="11" fill="#4c4557"/><ellipse class="cat-eye" cx="113" cy="82" rx="7" ry="11" fill="#4c4557"/><circle cx="72" cy="78" r="2.5" fill="#fff"/><circle cx="115" cy="78" r="2.5" fill="#fff"/>
-<ellipse cx="91" cy="103" rx="20" ry="14" fill="#eee7ee"/><path d="M85 99 Q91 92 97 99 Q91 107 85 99Z" fill="#e879a8"/>
-<path class="cat-mouth" d="M91 107 Q84 116 78 109 Q82 126 91 118 Q100 126 104 109 Q98 116 91 107Z"/>
-<path d="M64 103 L39 98 M64 110 L39 113 M118 103 L143 98 M118 110 L143 113" stroke="#f5edf4" stroke-width="2" stroke-linecap="round"/>
-</g><path d="M62 174 Q91 185 120 174" fill="none" stroke="#777382" stroke-width="3" stroke-linecap="round"/>
-</svg><div class="cat-talk"><span>Hi Robo! Happy birthday! Nenu nee fun birthday guide ni. Clues kosam ready aa?</span><small>🐾 Tap me — I can talk!</small></div></div>
+<div class="cat3d-stage" aria-label="3D animated talking cat"><canvas class="cat3d-canvas"></canvas><div class="cat3d-shadow"></div></div><div class="cat-talk"><span>Hi Robo! Happy birthday! Nenu nee fun birthday guide ni. Clues kosam ready aa?</span><small>🐾 Tap me — I can talk!</small></div></div>
 <div class="mirror-controls"><button class="mirror-btn" type="button" onclick="startMirror()">🎤 Talk to me — I’ll repeat you!</button><button class="mirror-btn stop" type="button" onclick="stopMirror()">Stop</button></div><div class="mirror-status" aria-live="polite">Tap the microphone button and allow microphone access.</div>
 <div class="welcome-note">🎊 Your birthday adventure is ready! 🎊</div>
 <p class="welcome-sub">Four fun riddles solve chesi nee secret gift unlock cheyyi! 🎁</p>
@@ -275,17 +275,7 @@ button{font-family:inherit;cursor:pointer}
 <h2>Four Cute Riddles 🧩</h2>
 <p class="game-instructions">Prathi question ki answer kanukko! Aa answer ye place-o identify cheyyi. Aa place ki velli, akkada dachina secret number code ni vethukko. Anni 4 codes collect chesi, same order lo ikkada enter cheyyi. Appude nee birthday gift unlock avuthundi! 🎁</p>
 <div class="cat-guide" role="button" tabindex="0" aria-label="Tap the animated cat to hear it speak" onclick="catWelcome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();catWelcome()}">
-<svg viewBox="0 0 180 190" role="img" aria-label="Cute animated grey cartoon cat">
-<path class="cat-tail" d="M125 145 Q166 152 158 112 Q154 93 169 91" fill="none" stroke="#85818f" stroke-width="13" stroke-linecap="round"/>
-<ellipse cx="91" cy="151" rx="48" ry="30" fill="#a8a4b1"/><ellipse cx="91" cy="158" rx="26" ry="17" fill="#d9d5df"/>
-<g class="cat-head"><path d="M42 73 L37 17 Q36 7 48 16 L76 39 Q91 32 107 39 L135 15 Q146 7 145 21 L141 76 Q153 111 126 130 Q91 154 56 130 Q28 111 42 73Z" fill="#9995a3" stroke="#777382" stroke-width="4"/>
-<path d="M48 30 L68 47 L48 64Z" fill="#f5a7c4"/><path d="M134 30 L113 48 L134 64Z" fill="#f5a7c4"/>
-<ellipse class="cat-eye" cx="70" cy="82" rx="7" ry="11" fill="#4c4557"/><ellipse class="cat-eye" cx="113" cy="82" rx="7" ry="11" fill="#4c4557"/><circle cx="72" cy="78" r="2.5" fill="#fff"/><circle cx="115" cy="78" r="2.5" fill="#fff"/>
-<ellipse cx="91" cy="103" rx="20" ry="14" fill="#eee7ee"/><path d="M85 99 Q91 92 97 99 Q91 107 85 99Z" fill="#e879a8"/>
-<path class="cat-mouth" d="M91 107 Q84 116 78 109 Q82 126 91 118 Q100 126 104 109 Q98 116 91 107Z"/>
-<path d="M64 103 L39 98 M64 110 L39 113 M118 103 L143 98 M118 110 L143 113" stroke="#f5edf4" stroke-width="2" stroke-linecap="round"/>
-</g><path d="M62 174 Q91 185 120 174" fill="none" stroke="#777382" stroke-width="3" stroke-linecap="round"/>
-</svg><div class="cat-talk"><span>Robo, nenu clue chepthanu. Jagrathaga vinu!</span><small>🐾 Tap me — I can talk!</small></div></div>
+<div class="cat3d-stage" aria-label="3D animated talking cat"><canvas class="cat3d-canvas"></canvas><div class="cat3d-shadow"></div></div><div class="cat-talk"><span>Robo, nenu clue chepthanu. Jagrathaga vinu!</span><small>🐾 Tap me — I can talk!</small></div></div>
 <div class="mirror-controls"><button class="mirror-btn" type="button" onclick="startMirror()">🎤 Talk to me — I’ll repeat you!</button><button class="mirror-btn stop" type="button" onclick="stopMirror()">Stop</button></div><div class="mirror-status" aria-live="polite">Tap the microphone button and allow microphone access.</div>
 <div class="voice-controls" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 4px"><button class="speak-btn" style="width:auto;height:auto;padding:10px 18px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="speakAllClues()">🔊 Listen to all clues</button><button class="speak-btn" style="width:auto;height:auto;padding:10px 16px;border-radius:99px;font-size:15px;font-weight:900" type="button" onclick="stopSpeaking()">⏹ Stop voice</button></div>
 <p id="voiceStatus" class="note" aria-live="polite">Tap “Let’s Celebrate” and Robo’s guide will speak the first clue.</p>
@@ -435,4 +425,71 @@ function stopMirror(){
 }
 
 </script>
-</body></html>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Procedural 3D cat: original character built from 3D meshes. */
+(function(){
+ if(!window.THREE)return;
+ const T=window.THREE;
+ document.querySelectorAll('.cat3d-canvas').forEach((canvas)=>{
+  const scene=new T.Scene();scene.background=null;
+  const camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.2,7.6);
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;
+  renderer.outputEncoding=T.sRGBEncoding;
+  scene.add(new T.HemisphereLight(0xffffff,0x75617c,2.0));
+  const key=new T.DirectionalLight(0xfff1e8,2.4);key.position.set(-3,6,6);scene.add(key);
+  const rim=new T.DirectionalLight(0xb9c8ff,1.7);rim.position.set(4,3,-4);scene.add(rim);
+  const mat=(color,rough=.72)=>new T.MeshStandardMaterial({color,roughness:rough});
+  const fur=mat(0x9693a3), lightFur=mat(0xd7d1dc), pink=mat(0xe98eaf), dark=mat(0x302737,.35), iris=mat(0x9a6b37,.3), white=mat(0xffffff,.2), inner=mat(0x432632);
+  const root=new T.Group();scene.add(root);
+  function ball(parent,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,32,24),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+  // seated body, belly and paws
+  ball(root,0,-1.18,0,.88,1.12,.62,fur);
+  ball(root,0,-1.25,.48,.56,.77,.18,lightFur);
+  ball(root,-.48,-1.85,.12,.42,.23,.48,fur);ball(root,.48,-1.85,.12,.42,.23,.48,fur);
+  // neck and oversized head
+  ball(root,0,-.28,.05,.54,.62,.5,fur);
+  const head=new T.Group();head.position.set(0,.73,.1);root.add(head);
+  ball(head,0,0,0,1.12,1.03,.78,fur);
+  // ears
+  function ear(x,rot){const g=new T.Group();g.position.set(x,.76,0);g.rotation.z=rot;head.add(g);
+   const e=new T.Mesh(new T.ConeGeometry(.42,.95,4),fur);e.position.y=.35;e.rotation.z=Math.PI; e.scale.z=.45;g.add(e);
+   const i=new T.Mesh(new T.ConeGeometry(.23,.59,4),pink);i.position.set(0,.38,.18);i.rotation.z=Math.PI;i.scale.z=.22;g.add(i);}
+  ear(-.72,-.28);ear(.72,.28);
+  // cheeks and muzzle
+  ball(head,-.45,-.32,.64,.48,.32,.22,lightFur);ball(head,.45,-.32,.64,.48,.32,.22,lightFur);
+  ball(head,0,-.43,.78,.42,.28,.2,lightFur);
+  // eyes with iris highlights
+  [-.43,.43].forEach(x=>{ball(head,x,.16,.69,.19,.25,.12,white);ball(head,x,.14,.795,.105,.17,.06,iris);ball(head,x,.13,.85,.05,.12,.035,dark);ball(head,x-.035,.22,.89,.035,.045,.02,white);});
+  // nose, mouth cavity and articulated lower jaw
+  ball(head,0,-.25,.91,.12,.085,.08,pink);
+  const mouth=ball(head,0,-.51,.84,.27,.025,.045,inner);
+  const jaw=new T.Group();jaw.position.set(0,-.51,.82);head.add(jaw);
+  ball(jaw,0,-.11,.04,.33,.14,.12,lightFur);
+  // whiskers
+  const whiskerMat=new T.LineBasicMaterial({color:0xf8edf4});
+  [-1,1].forEach(side=>[-.36,-.22,-.08].forEach((y)=>{const pts=[new T.Vector3(side*.25,y,.82),new T.Vector3(side*.83,y+(y+.2)*.2,.79)];const geo=new T.BufferGeometry().setFromPoints(pts);head.add(new T.Line(geo,whiskerMat));}));
+  // tail, arms and paws
+  const tailCurve=new T.CatmullRomCurve3([new T.Vector3(.65,-1.55,-.15),new T.Vector3(1.2,-1.25,-.15),new T.Vector3(1.42,-.7,-.12),new T.Vector3(1.2,-.42,-.1)]);
+  const tail=new T.Mesh(new T.TubeGeometry(tailCurve,32,.105,12,false),fur);root.add(tail);
+  ball(root,-.72,-1.12,.34,.25,.65,.25,fur).rotation.z=-.35;
+  ball(root,.72,-1.12,.34,.25,.65,.25,fur).rotation.z=.35;
+  // subtle fur-like cheek tufts
+  for(let s of [-1,1])for(let j=0;j<3;j++){const tuft=new T.Mesh(new T.ConeGeometry(.075,.28,8),lightFur);tuft.position.set(s*(.88+j*.06),-.37-j*.09,.62);tuft.rotation.z=s*-.9;head.add(tuft);}
+  window.__robo3dCats=window.__robo3dCats||[];const actor={renderer,scene,camera,root,head,jaw,tail,time:Math.random()*5};window.__robo3dCats.push(actor);
+  function resize(){const w=canvas.clientWidth||400,h=canvas.clientHeight||400;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(canvas);resize();
+ });
+ let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  (window.__robo3dCats||[]).forEach(a=>{a.time+=dt;const talking=document.querySelector('.cat-guide.talking');const active=!!talking;
+   a.head.rotation.y=Math.sin(a.time*.8)*.09;a.head.rotation.z=Math.sin(a.time*1.4)*.025;
+   a.root.position.y=Math.sin(a.time*1.8)*.035;a.tail.rotation.x=Math.sin(a.time*2)*.12;
+   const amp=active?(0.12+Math.abs(Math.sin(a.time*18))*.55):0.015;
+   a.jaw.rotation.x=amp;
+   a.renderer.render(a.scene,a.camera);
+  });
+ }requestAnimationFrame(animate);
+})();
+</script></body></html>
