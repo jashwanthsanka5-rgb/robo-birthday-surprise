@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff83ad">
+<title>Sunny's Birthday Adventure 🎂</title>
+<style>
+:root{--pink:#ff6fa5;--purple:#8874e8;--ink:#34304b;--cream:#fff9f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Telugu",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#eff6ff 55%,#fff8df);min-height:100vh}
+main{width:min(760px,94vw);margin:auto;padding:22px 0 42px}.top{text-align:center}.pill{display:inline-block;background:#fff;padding:8px 15px;border-radius:30px;font-weight:800;color:#a34a7c}
+h1{font-size:clamp(2rem,7vw,3.6rem);margin:12px 0 4px;color:#e84f91}.sub{font-size:1.08rem;color:#675f7e}
+.panel{background:#ffffffdf;border:3px solid white;border-radius:28px;padding:clamp(16px,4vw,30px);box-shadow:0 14px 40px #66528b18;margin-top:20px;text-align:center}
+.big{font-size:clamp(5rem,22vw,9rem);line-height:1.2;margin:8px}.question{font-size:clamp(1.25rem,4.5vw,1.8rem);font-weight:900;margin:10px 0}.tel{font-size:1.05rem;color:#79658d;margin:4px 0 16px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.answer{border:3px solid #eee6ff;border-radius:20px;background:#fff;padding:14px 6px;min-height:130px;font:inherit;font-weight:850;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #e7def8;transition:.15s}.answer:active{transform:translateY(4px);box-shadow:0 1px 0 #e7def8}.answer .pic{display:block;font-size:clamp(2.7rem,10vw,4rem)}.answer:focus-visible,button:focus-visible{outline:4px solid #6a9cff;outline-offset:3px}
+.feedback{font-size:1.12rem;font-weight:850;min-height:34px;margin:18px 0 4px}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.action{border:0;border-radius:18px;padding:13px 20px;font-size:1rem;font-weight:850;background:var(--pink);color:white;cursor:pointer}.secondary{background:#8978df}.progress{height:12px;background:#eee7fa;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff83ad,#8b7bea);transition:width .25s}
+.hide{display:none}.end{font-size:clamp(4rem,18vw,7rem)}.tiny{font-size:.9rem;color:#81788e;margin-top:18px}
+@media(max-width:420px){.answers{gap:7px}.answer{padding:10px 3px;min-height:116px;font-size:.88rem}}
+</style></head>
+<body><main>
+<header class="top"><div class="pill">🎈 A little birthday adventure 🎈</div><h1>Happy Birthday, Sunny!</h1><div class="sub">సన్నీకి పుట్టినరోజు శుభాకాంక్షలు! 💛</div></header>
+<section id="welcome" class="panel"><div class="big">🎂🎁🎈</div><h2>Are you ready, Sunny?</h2><p class="sub">Let's play a fun picture quiz!</p><p class="tel">సన్నీ, మనం సరదాగా ప్రశ్నలకు సమాధానాలు చెబుదామా?</p><div class="controls"><button class="action" id="start">Let's Play! ▶</button><button class="action secondary" id="voiceToggle" aria-pressed="true">🔊 Voice On</button></div></section>
+<section id="game" class="panel hide"><div style="display:flex;justify-content:space-between;font-weight:850"><span id="count">Question 1 of 10</span><span id="score">⭐ 0</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="big" id="hero" aria-hidden="true">🐶</div><div class="question" id="q"></div><div class="tel" id="qt"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="controls"><button class="action secondary hide" id="next">Next ➜</button></div></section>
+<section id="finish" class="panel hide"><div class="end">🎉🎂🎁</div><h2 style="font-size:2rem;color:#e84f91">You did it, Sunny!</h2><p class="sub">నువ్వు చాలా బాగా ఆడావు!</p><h2>Happy Birthday, Sunny! 💛</h2><p class="sub">Your birthday gift is ready! 🎁</p><p>పుట్టినరోజు శుభాకాంక్షలు సన్నీ!</p><div class="controls"><button class="action" id="again">Play Again ↻</button></div></section>
+<footer class="top tiny">Made with lots of love for Sunny ✨</footer></main>
+<script>
+const data=[
+{pic:"🐶",q:"Which animal says Bow-Wow?",t:"భౌ భౌ అని ఏ జంతువు అంటుంది?",a:[["🐱","Cat"],["🐶","Dog"],["🐮","Cow"]],c:1,h:"Listen! Bow-wow! 🐶"},
+{pic:"🥛",q:"Which animal gives us milk?",t:"మనకు పాలు ఇచ్చే జంతువు ఏది?",a:[["🦁","Lion"],["🐵","Monkey"],["🐮","Cow"]],c:2,h:"Moo moo! 🐮"},
+{pic:"🍎",q:"What colour is an apple?",t:"ఆపిల్ ఏ రంగులో ఉంటుంది?",a:[["🔵","Blue"],["🔴","Red"],["⚫","Black"]],c:1,h:"Think of a red apple!"},
+{pic:"🍌",q:"Which fruit is yellow?",t:"పసుపు రంగులో ఉండే పండు ఏది?",a:[["🍇","Grapes"],["🍉","Watermelon"],["🍌","Banana"]],c:2,h:"A banana is yellow!"},
+{pic:"🎈🎈🎈",q:"How many balloons can you see?",t:"ఇక్కడ ఎన్ని బెలూన్లు ఉన్నాయి?",a:[["1️⃣","One"],["2️⃣","Two"],["3️⃣","Three"]],c:2,h:"Count them: one, two, three!"},
+{pic:"🔵",q:"Which shape is round?",t:"గుండ్రంగా ఉండే ఆకారం ఏది?",a:[["⬜","Square"],["🔺","Triangle"],["⚪","Circle"]],c:2,h:"A ball is round like a circle!"},
+{pic:"☀️",q:"What shines in the daytime?",t:"పగటిపూట ఏది ప్రకాశిస్తుంది?",a:[["🌙","Moon"],["☀️","Sun"],["⭐","Stars"]],c:1,h:"Look up in the daytime!"},
+{pic:"🐟",q:"Where does a fish live?",t:"చేప ఎక్కడ ఉంటుంది?",a:[["🌳","Tree"],["🏠","House"],["💧","Water"]],c:2,h:"Fish swim in water!"},
+{pic:"🎂",q:"What do we cut on a birthday?",t:"పుట్టినరోజున మనం దేనిని కట్ చేస్తాం?",a:[["📚","Book"],["🎂","Cake"],["⚽","Ball"]],c:1,h:"Blow the candles on the cake!"},
+{pic:"🎁",q:"What do we get on our birthday?",t:"పుట్టినరోజున మనకు ఏమి వస్తాయి?",a:[["📚","Homework"],["🥦","Vegetables"],["🎁","Gifts"]],c:2,h:"A lovely birthday surprise!"}
+];
+let index=0,score=0,voice=true,locked=false;
+const $=id=>document.getElementById(id);
+function speak(s){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="en-IN";u.rate=.82;speechSynthesis.speak(u)}
+function show(id){["welcome","game","finish"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function start(){index=0;score=0;show("game");render()}
+function render(){locked=false;const d=data[index];$("count").textContent="Question "+(index+1)+" of "+data.length;$("score").textContent="⭐ "+score;$("bar").style.width=(index/data.length*100)+"%";$("hero").textContent=d.pic;$("q").textContent=d.q;$("qt").textContent=d.t;$("feedback").textContent="";$("next").classList.add("hide");$("answers").innerHTML="";
+d.a.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.innerHTML='<span class="pic">'+a[0]+'</span><span>'+(i===0?"A. ":i===1?"B. ":"C. ")+a[1]+'</span>';b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)});speak(d.q+". "+d.t)}
+function choose(i){if(locked)return;const d=data[index];if(i===d.c){locked=true;score++;$("score").textContent="⭐ "+score;$("feedback").textContent="🎉 Hooray! Correct! చాలా బాగా చెప్పావు!";$("feedback").style.color="#27945d";[...$("answers").children].forEach((b,n)=>{b.disabled=true;if(n===i)b.style.borderColor="#6bd49a"});$("next").classList.remove("hide");$("next").textContent=index===data.length-1?"See Your Surprise 🎁":"Next Question ➜";speak("Hooray! Correct! Very good, Sunny!")}else{$("feedback").textContent="😊 Try again! "+d.h;$("feedback").style.color="#b16b31";speak("Try again. "+d.h)}}
+$("start").onclick=start;$("next").onclick=()=>{index++;if(index===data.length){$("bar").style.width="100%";show("finish");speak("Congratulations Sunny! Happy Birthday! Your birthday gift is ready!")}else render()};$("again").onclick=()=>{show("welcome");speak("Let's play again!")};
+$("voiceToggle").onclick=()=>{voice=!voice;$("voiceToggle").textContent=voice?"🔊 Voice On":"🔇 Voice Off";$("voiceToggle").setAttribute("aria-pressed",String(voice));if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()};
+</script></body></html>
