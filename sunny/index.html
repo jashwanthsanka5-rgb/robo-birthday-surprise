@@ -20,8 +20,9 @@ h1{font-size:clamp(2rem,7vw,3.6rem);margin:12px 0 4px;color:#e84f91}.sub{font-si
 <body><main>
 <header class="top"><div class="pill">🎈 A little birthday adventure 🎈</div><h1>Happy Birthday, Sunny!</h1><div class="sub">సన్నీకి పుట్టినరోజు శుభాకాంక్షలు! 💛</div></header>
 <section id="welcome" class="panel"><div class="big">🎂🎁🎈</div><h2>Are you ready, Sunny?</h2><p class="sub">Let's play a fun picture quiz!</p><p class="tel">సన్నీ, మనం సరదాగా ప్రశ్నలకు సమాధానాలు చెబుదామా?</p><div class="controls"><button class="action" id="start">Let's Play! ▶</button><button class="action secondary" id="voiceToggle" aria-pressed="true">🔊 Voice On</button></div></section>
-<section id="game" class="panel hide"><div style="display:flex;justify-content:space-between;font-weight:850"><span id="count">Question 1 of 10</span><span id="score">⭐ 0</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="big" id="hero" aria-hidden="true">🐶</div><div class="question" id="q"></div><div class="tel" id="qt"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="controls"><button class="action secondary hide" id="next">Next ➜</button></div></section>
-<section id="finish" class="panel hide"><div class="end">🎉🎂🎁</div><h2 style="font-size:2rem;color:#e84f91">You did it, Sunny!</h2><p class="sub">నువ్వు చాలా బాగా ఆడావు!</p><h2>Happy Birthday, Sunny! 💛</h2><p class="sub">Your birthday gift is ready! 🎁</p><p>పుట్టినరోజు శుభాకాంక్షలు సన్నీ!</p><div class="controls"><button class="action" id="again">Play Again ↻</button></div></section>
+<section id="game" class="panel hide"><div style="display:flex;justify-content:space-between;font-weight:850"><span id="count">Question 1 of 5</span><span id="score">⭐ 0</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="big" id="hero" aria-hidden="true">🐶</div><div class="question" id="q"></div><div class="tel" id="qt"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="controls"><button class="action secondary hide" id="next">Next ➜</button></div></section>
+<section id="countdown" class="panel hide"><div class="end">🎁✨</div><h2 style="font-size:1.8rem;color:#e84f91">You did it, Sunny!</h2><p class="sub">Your birthday gift will be revealed in...</p><p class="tel">Your surprise is almost here!</p><div id="timer" style="font-size:clamp(5rem,22vw,8rem);font-weight:1000;color:#8874e8;line-height:1.2">10</div><h2>SECONDS! ⏳</h2><p class="sub">Get ready for your surprise! 🎉</p></section>
+<section id="finish" class="panel hide"><div class="end">🎉🎂🎁</div><h2 style="font-size:2rem;color:#e84f91">Surprise, Sunny!</h2><p class="sub">Your birthday gift is revealed!</p><h2>Happy Birthday, Sunny! 💛</h2><p>పుట్టినరోజు శుభాకాంక్షలు సన్నీ!</p><div class="big">🎁🎈🎊</div><p class="sub">A special gift, just for you!</p><div class="controls"><button class="action" id="again">Play Again ↻</button></div></section>
 <footer class="top tiny">Made with lots of love for Sunny ✨</footer></main>
 <script>
 const data=[
@@ -30,20 +31,17 @@ const data=[
 {pic:"🍎",q:"What colour is an apple?",t:"ఆపిల్ ఏ రంగులో ఉంటుంది?",a:[["🔵","Blue"],["🔴","Red"],["⚫","Black"]],c:1,h:"Think of a red apple!"},
 {pic:"🍌",q:"Which fruit is yellow?",t:"పసుపు రంగులో ఉండే పండు ఏది?",a:[["🍇","Grapes"],["🍉","Watermelon"],["🍌","Banana"]],c:2,h:"A banana is yellow!"},
 {pic:"🎈🎈🎈",q:"How many balloons can you see?",t:"ఇక్కడ ఎన్ని బెలూన్లు ఉన్నాయి?",a:[["1️⃣","One"],["2️⃣","Two"],["3️⃣","Three"]],c:2,h:"Count them: one, two, three!"},
-{pic:"🔵",q:"Which shape is round?",t:"గుండ్రంగా ఉండే ఆకారం ఏది?",a:[["⬜","Square"],["🔺","Triangle"],["⚪","Circle"]],c:2,h:"A ball is round like a circle!"},
-{pic:"☀️",q:"What shines in the daytime?",t:"పగటిపూట ఏది ప్రకాశిస్తుంది?",a:[["🌙","Moon"],["☀️","Sun"],["⭐","Stars"]],c:1,h:"Look up in the daytime!"},
-{pic:"🐟",q:"Where does a fish live?",t:"చేప ఎక్కడ ఉంటుంది?",a:[["🌳","Tree"],["🏠","House"],["💧","Water"]],c:2,h:"Fish swim in water!"},
-{pic:"🎂",q:"What do we cut on a birthday?",t:"పుట్టినరోజున మనం దేనిని కట్ చేస్తాం?",a:[["📚","Book"],["🎂","Cake"],["⚽","Ball"]],c:1,h:"Blow the candles on the cake!"},
-{pic:"🎁",q:"What do we get on our birthday?",t:"పుట్టినరోజున మనకు ఏమి వస్తాయి?",a:[["📚","Homework"],["🥦","Vegetables"],["🎁","Gifts"]],c:2,h:"A lovely birthday surprise!"}
+
 ];
-let index=0,score=0,voice=true,locked=false;
+let index=0,score=0,voice=true,locked=false,countdownHandle=null;
 const $=id=>document.getElementById(id);
 function speak(s){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="en-IN";u.rate=.82;speechSynthesis.speak(u)}
-function show(id){["welcome","game","finish"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
-function start(){index=0;score=0;show("game");render()}
+function show(id){["welcome","game","countdown","finish"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function start(){if(countdownHandle){clearInterval(countdownHandle);countdownHandle=null}index=0;score=0;show("game");render()}
 function render(){locked=false;const d=data[index];$("count").textContent="Question "+(index+1)+" of "+data.length;$("score").textContent="⭐ "+score;$("bar").style.width=(index/data.length*100)+"%";$("hero").textContent=d.pic;$("q").textContent=d.q;$("qt").textContent=d.t;$("feedback").textContent="";$("next").classList.add("hide");$("answers").innerHTML="";
 d.a.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.innerHTML='<span class="pic">'+a[0]+'</span><span>'+(i===0?"A. ":i===1?"B. ":"C. ")+a[1]+'</span>';b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)});speak(d.q+". "+d.t)}
 function choose(i){if(locked)return;const d=data[index];if(i===d.c){locked=true;score++;$("score").textContent="⭐ "+score;$("feedback").textContent="🎉 Hooray! Correct! చాలా బాగా చెప్పావు!";$("feedback").style.color="#27945d";[...$("answers").children].forEach((b,n)=>{b.disabled=true;if(n===i)b.style.borderColor="#6bd49a"});$("next").classList.remove("hide");$("next").textContent=index===data.length-1?"See Your Surprise 🎁":"Next Question ➜";speak("Hooray! Correct! Very good, Sunny!")}else{$("feedback").textContent="😊 Try again! "+d.h;$("feedback").style.color="#b16b31";speak("Try again. "+d.h)}}
-$("start").onclick=start;$("next").onclick=()=>{index++;if(index===data.length){$("bar").style.width="100%";show("finish");speak("Congratulations Sunny! Happy Birthday! Your birthday gift is ready!")}else render()};$("again").onclick=()=>{show("welcome");speak("Let's play again!")};
+function beginCountdown(){show("countdown");let remaining=10;$("timer").textContent=remaining;speak("You did it Sunny! Your birthday gift will be revealed in ten seconds!");if(countdownHandle)clearInterval(countdownHandle);countdownHandle=setInterval(()=>{remaining--;$("timer").textContent=remaining;if(remaining>0){speak(String(remaining))}else{clearInterval(countdownHandle);countdownHandle=null;show("finish");speak("Surprise Sunny! Your birthday gift is revealed! Happy Birthday!")}},1000)}
+$("start").onclick=start;$("next").onclick=()=>{index++;if(index===data.length){$("bar").style.width="100%";beginCountdown()}else render()};$("again").onclick=()=>{show("welcome");speak("Let's play again!")};
 $("voiceToggle").onclick=()=>{voice=!voice;$("voiceToggle").textContent=voice?"🔊 Voice On":"🔇 Voice Off";$("voiceToggle").setAttribute("aria-pressed",String(voice));if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()};
 </script></body></html>
